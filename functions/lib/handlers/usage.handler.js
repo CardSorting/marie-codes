@@ -19,6 +19,7 @@ export const getUsageAnalytics = https.onRequest(async (req, res) => {
             return;
         }
         try {
+            const userSnap = await db.collection('users').doc(apiKeyData.userId).get();
             const plan = await getUserPlan(apiKeyData.userId);
             const wallet = await walletService.getWallet(apiKeyData.userId);
             const ledger = await walletService.getLedgerHistory(apiKeyData.userId, 10);
@@ -34,18 +35,46 @@ export const getUsageAnalytics = https.onRequest(async (req, res) => {
                 ...doc.data(),
                 timestamp: doc.data().timestamp?.toDate ? doc.data().timestamp.toDate() : doc.data().timestamp
             }));
-            // Aggregate totals
-            const dailyCost = history.reduce((sum, item) => sum + (item.costUsd || 0), 0);
-            const recentCreditsUsed = history.reduce((sum, item) => sum + (item.creditCost || 0), 0);
+            // Aggregate totals and daily usage (last 7 days)
+            const now = new Date();
+            const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+            const dailyUsage = {};
+            // Initialize last 7 days
+            for (let i = 0; i < 7; i++) {
+                const date = new Date(now.getTime() - i * 24 * 60 * 60 * 1000);
+                const dateStr = date.toISOString().split('T')[0];
+                dailyUsage[dateStr] = { credits: 0, requests: 0 };
+            }
+            let totalTokens = 0;
+            let promptTokens = 0;
+            let completionTokens = 0;
+            const byModel = {};
+            history.forEach(item => {
+                const dateStr = item.timestamp.toISOString().split('T')[0];
+                if (dailyUsage[dateStr]) {
+                    dailyUsage[dateStr].credits += (item.creditCost || 0);
+                    dailyUsage[dateStr].requests += 1;
+                }
+                totalTokens += (item.tokens || 0);
+                promptTokens += (item.promptTokens || 0);
+                completionTokens += (item.completionTokens || 0);
+                if (!byModel[item.model]) {
+                    byModel[item.model] = { tokens: 0, requests: 0, credits: 0 };
+                }
+                byModel[item.model].tokens += (item.tokens || 0);
+                byModel[item.model].requests += 1;
+                byModel[item.model].credits += (item.creditCost || 0);
+            });
             const balance = wallet ? wallet.balance : 0;
-            // Calculate Velocity (Credits/Hour) over last 50 requests
+            const recentCreditsUsed = history.reduce((sum, item) => sum + (item.creditCost || 0), 0);
+            // Calculate Velocity (Credits/Hour) over history duration
             let velocity = 0;
             let projectedExhaustionTime = null;
             if (history.length > 1) {
                 const newest = history[0].timestamp;
                 const oldest = history[history.length - 1].timestamp;
                 const durationHrs = (newest.getTime() - oldest.getTime()) / (1000 * 60 * 60);
-                if (durationHrs > 0) {
+                if (durationHrs > 0.1) {
                     velocity = recentCreditsUsed / durationHrs;
                     const remainingCredits = limits.creditsPer5h - balance;
                     if (velocity > 0 && remainingCredits > 0) {
@@ -54,7 +83,118 @@ export const getUsageAnalytics = https.onRequest(async (req, res) => {
                     }
                 }
             }
+            // Phase 2: Account Health Status
+            let healthStatus = 'green';
+            let healthReason = 'Account is in good standing.';
+            const percentRemaining = (1 - (balance / limits.creditsPer5h)) * 100;
+            const hrsToExhaustion = projectedExhaustionTime
+                ? (projectedExhaustionTime.getTime() - Date.now()) / (1000 * 60 * 60)
+                : Infinity;
+            if (percentRemaining < 10 || hrsToExhaustion < 1) {
+                healthStatus = 'red';
+                healthReason = percentRemaining < 5 ? 'Credits almost exhausted.' : 'Rapid consumption detected.';
+            }
+            else if (percentRemaining < 25 || hrsToExhaustion < 4) {
+                healthStatus = 'yellow';
+                healthReason = 'Balance is running low.';
+            }
+            // Phase 2: Smart Insights (Cost Savings)
+            const proUsage = byModel['gemini-3-pro'] || { tokens: 0, credits: 0 };
+            const flashUsage = byModel['gemini-3-flash'] || { tokens: 0, credits: 0 };
+            // Potential savings if Pro usage was done on Flash (Flash is 10x cheaper in credits)
+            const potentialSavings = proUsage.credits * 0.9; // 90% savings
+            const insights = [];
+            if (potentialSavings > 1000) {
+                insights.push({
+                    type: 'optimization',
+                    title: 'Potential Cost Savings',
+                    message: `You could save ~${Math.round(potentialSavings).toLocaleString()} credits by using Gemini 3 Flash for your Pro requests.`,
+                    impact: 'high'
+                });
+            }
+            if (flashUsage.requests > proUsage.requests * 2) {
+                insights.push({
+                    type: 'info',
+                    title: 'Efficiency Champion',
+                    message: 'Great job! You are using Flash for most of your requests, keeping costs low.',
+                    impact: 'medium'
+                });
+            }
+            // Phase 4: Team-Aware Aggregation
+            const userData = userSnap.data() || {};
+            const teamId = userData.teamId;
+            let teamData = null;
+            if (teamId && plan.tier === 'team') {
+                const membersSnap = await db.collection('users').where('teamId', '==', teamId).get();
+                const memberIds = membersSnap.docs.map(d => d.id);
+                // Fetch usage for all team members
+                const teamUsageSnap = await db.collection('mariecoder_usage')
+                    .where('userId', 'in', memberIds)
+                    .where('timestamp', '>=', sevenDaysAgo)
+                    .get();
+                const membersUsage = {};
+                // Initialize members
+                membersSnap.docs.forEach(doc => {
+                    membersUsage[doc.id] = { credits: 0, requests: 0, name: doc.data().displayName || doc.data().email || 'Unnamed Member' };
+                });
+                teamUsageSnap.docs.forEach(doc => {
+                    const data = doc.data();
+                    if (membersUsage[data.userId]) {
+                        membersUsage[data.userId].credits += data.creditCost || 0;
+                        membersUsage[data.userId].requests += 1;
+                    }
+                });
+                teamData = {
+                    id: teamId,
+                    name: userData.teamName || 'Your Team',
+                    seats: {
+                        total: userData.totalSeats || 5, // Default to 5 seats if not specified
+                        used: memberIds.length
+                    },
+                    memberStats: Object.entries(membersUsage).map(([id, stats]) => {
+                        const lastActivity = history.find(h => h.userId === id)?.timestamp || null;
+                        const status = lastActivity && (Date.now() - lastActivity.getTime() < 24 * 60 * 60 * 1000)
+                            ? 'active' : 'inactive';
+                        return {
+                            userId: id,
+                            status,
+                            ...stats
+                        };
+                    }).sort((a, b) => b.credits - a.credits)
+                };
+                // Add team-level insights
+                const highConsumer = teamData.memberStats[0];
+                if (highConsumer && highConsumer.credits > recentCreditsUsed * 0.5 && teamData.memberStats.length > 1) {
+                    insights.push({
+                        type: 'warning',
+                        title: 'Concentrated Usage',
+                        message: `${highConsumer.name} is responsible for ${Math.round((highConsumer.credits / Object.values(membersUsage).reduce((acc, v) => acc + v.credits, 0)) * 100)}% of team usage.`,
+                        impact: 'medium'
+                    });
+                }
+                if (teamData.seats.used >= teamData.seats.total) {
+                    insights.push({
+                        type: 'info',
+                        title: 'Seats Reached Capacity',
+                        message: 'Your team has filled all available seats. Upgrade to add more members.',
+                        impact: 'low'
+                    });
+                }
+            }
             res.json({
+                totalTokens,
+                promptTokens,
+                completionTokens,
+                requests: history.length,
+                byModel,
+                dailyUsage: Object.entries(dailyUsage)
+                    .map(([date, data]) => ({ date, ...data }))
+                    .sort((a, b) => a.date.localeCompare(b.date)),
+                account: {
+                    health: { status: healthStatus, reason: healthReason },
+                    insights: insights,
+                    team: teamData
+                },
                 plan: {
                     tier: plan.tier,
                     limits: {
@@ -63,7 +203,8 @@ export const getUsageAnalytics = https.onRequest(async (req, res) => {
                     },
                     currentUsage: {
                         balance: balance,
-                        percentUsed: (balance / limits.creditsPer5h) * 100
+                        percentUsed: (balance / limits.creditsPer5h) * 100,
+                        reserved: wallet?.reservedBalance || 0
                     },
                     projection: {
                         velocityCreditsPerHour: velocity.toFixed(2),
@@ -73,10 +214,9 @@ export const getUsageAnalytics = https.onRequest(async (req, res) => {
                 ledger: {
                     recentTransactions: ledger
                 },
-                analytics: {
-                    recentRequestsCount: history.length,
-                    estimatedDailyCostUsd: dailyCost,
-                    last50Requests: history
+                period: {
+                    start: history.length > 0 ? history[history.length - 1].timestamp : sevenDaysAgo,
+                    end: now
                 }
             });
         }

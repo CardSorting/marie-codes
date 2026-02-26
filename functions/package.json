@@ -12,6 +12,7 @@
         "deploy": "npm run build && firebase deploy --only functions",
         "logs": "firebase functions:log",
         "lint": "eslint .",
+        "test": "vitest",
         "predeploy": "npm run build"
     },
     "dependencies": {
@@ -24,7 +25,8 @@
         "@types/cors": "^2.8.17",
         "@types/node": "^22.0.0",
         "eslint": "^9.39.2",
-        "typescript": "^5.0.0"
+        "typescript": "^5.0.0",
+        "vitest": "^3.2.4"
     },
     "private": true
 }

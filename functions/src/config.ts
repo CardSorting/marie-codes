@@ -39,11 +39,9 @@ export const corsHandler = cors({
 // Model Constants
 export const MODEL_MAPPING: Record<string, string> = {
     'gemini-3-flash': 'gemini-3-flash-preview',
-    'gemini-3-pro': 'gemini-3-pro-preview',
+    'gemini-3.1-pro': 'gemini-3.1-pro-preview',
     'gemini-3-flash-preview': 'gemini-3-flash-preview',
-    'gemini-3-pro-preview': 'gemini-3-pro-preview',
-    'gemini-2.5-flash': 'gemini-2.5-flash-preview-05-20',
-    'gemini-2.5-pro': 'gemini-2.5-pro-preview-05-06'
+    'gemini-3.1-pro-preview': 'gemini-3.1-pro-preview'
 };
 
 // Plan and Quota Configuration
@@ -56,16 +54,14 @@ export const PLAN_LIMITS = {
 
 export const CREDIT_WEIGHTS: Record<string, number> = {
     'gemini-3-flash': 1,      // 1 credit per 1k tokens
-    'gemini-3-pro': 10,       // 10 credits per 1k tokens
-    'gemini-2.5-flash': 1,
-    'gemini-2.5-pro': 10
+    'gemini-3.1-pro': 10       // 10 credits per 1k tokens
 };
 
 export const TIER_MODELS = {
-    free: ['gemini-3-flash', 'gemini-2.5-flash'],
-    pro: ['gemini-3-flash', 'gemini-3-pro', 'gemini-2.5-flash', 'gemini-2.5-pro'],
-    max: ['gemini-3-flash', 'gemini-3-pro', 'gemini-2.5-flash', 'gemini-2.5-pro'], // Add Ultra here if available
-    team: ['gemini-3-flash', 'gemini-3-pro', 'gemini-2.5-flash', 'gemini-2.5-pro']
+    free: ['gemini-3-flash'],
+    pro: ['gemini-3-flash', 'gemini-3.1-pro'],
+    max: ['gemini-3-flash', 'gemini-3.1-pro'], // Add Ultra here if available
+    team: ['gemini-3-flash', 'gemini-3.1-pro']
 };
 
 export const AVAILABLE_MODELS = [
@@ -73,31 +69,15 @@ export const AVAILABLE_MODELS = [
     {
         id: 'gemini-3-flash',
         name: 'Gemini 3 Flash',
-        created: 1704067200,
+        created: 1734393600, // Dec 17, 2025
         owned_by: 'google',
         context_length: 1048576,
         pricing: { prompt: '0.0000001', completion: '0.0000004' }
     },
     {
-        id: 'gemini-3-pro',
-        name: 'Gemini 3 Pro',
-        created: 1704067200,
-        owned_by: 'google',
-        context_length: 1048576,
-        pricing: { prompt: '0.00000125', completion: '0.000005' }
-    },
-    {
-        id: 'gemini-2.5-flash',
-        name: 'Gemini 2.5 Flash',
-        created: 1704067200,
-        owned_by: 'google',
-        context_length: 1048576,
-        pricing: { prompt: '0.0000001', completion: '0.0000004' }
-    },
-    {
-        id: 'gemini-2.5-pro',
-        name: 'Gemini 2.5 Pro',
-        created: 1704067200,
+        id: 'gemini-3.1-pro',
+        name: 'Gemini 3.1 Pro',
+        created: 1739923200, // Feb 19, 2026
         owned_by: 'google',
         context_length: 1048576,
         pricing: { prompt: '0.00000125', completion: '0.000005' }
@@ -106,7 +86,5 @@ export const AVAILABLE_MODELS = [
 
 export const MODEL_PRICING: Record<string, { prompt: number, completion: number }> = {
     'gemini-3-flash': { prompt: 0.0000001, completion: 0.0000004 },
-    'gemini-3-pro': { prompt: 0.00000125, completion: 0.000005 },
-    'gemini-2.5-flash': { prompt: 0.0000001, completion: 0.0000004 },
-    'gemini-2.5-pro': { prompt: 0.00000125, completion: 0.000005 }
+    'gemini-3.1-pro': { prompt: 0.00000125, completion: 0.000005 }
 };

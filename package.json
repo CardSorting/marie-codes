@@ -8,7 +8,7 @@
     "scripts": {
         "build": "tsc",
         "dev": "tsc --watch",
-        "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+        "test": "vitest",
         "lint": "eslint src"
     },
     "dependencies": {
@@ -17,8 +17,10 @@
     },
     "devDependencies": {
         "@types/node": "^22.0.0",
+        "@vitest/coverage-v8": "^4.0.18",
+        "eslint": "^9.39.2",
         "typescript": "^5.0.0",
-        "eslint": "^9.39.2"
+        "vitest": "^3.2.4"
     },
     "peerDependencies": {
         "@google-cloud/vertexai": "^1.10.0"

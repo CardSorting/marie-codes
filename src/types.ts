@@ -109,7 +109,7 @@ export interface ChatCompletionChunk {
 // ============================================
 
 export interface ChatCompletionCreateParams {
-    model: string;
+    model?: string;
     messages: ChatMessage[];
     temperature?: number;
     top_p?: number;

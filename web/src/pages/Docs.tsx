@@ -223,7 +223,7 @@ export function Docs() {
                             <p className="text-xs text-gray-400">Optimized for speed and efficiency. Best for simple chat and high-volume tasks.</p>
                         </div>
                         <div className="p-4 rounded-xl border border-gray-800 bg-gray-900/50">
-                            <code className="text-purple-400 block mb-2">gemini-3-pro</code>
+                            <code className="text-purple-400 block mb-2">gemini-3.1-pro</code>
                             <p className="text-xs text-gray-400">High-intelligence model for complex reasoning and large context windows.</p>
                         </div>
                     </div>

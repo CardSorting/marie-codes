@@ -9,19 +9,15 @@ import { Model, ModelList } from './types.js';
 export const MODEL_MAPPING: Record<string, string> = {
     // Gemini 3 series (Preview)
     'gemini-3-flash': 'gemini-3-flash-preview',
-    'gemini-3-pro': 'gemini-3-pro-preview',
+    'gemini-3.1-pro': 'gemini-3.1-pro-preview',
 
     // Alternative naming conventions
     'gemini-3-flash-latest': 'gemini-3-flash-preview',
-    'gemini-3-pro-latest': 'gemini-3-pro-preview',
+    'gemini-3.1-pro-latest': 'gemini-3.1-pro-preview',
 
     // Direct Vertex AI model IDs (passthrough)
     'gemini-3-flash-preview': 'gemini-3-flash-preview',
-    'gemini-3-pro-preview': 'gemini-3-pro-preview',
-    'gemini-2.5-flash': 'gemini-2.5-flash-preview-05-20',
-    'gemini-2.5-pro': 'gemini-2.5-pro-preview-05-06',
-    'gemini-2.5-flash-preview': 'gemini-2.5-flash-preview-05-20',
-    'gemini-2.5-pro-preview': 'gemini-2.5-pro-preview-05-06',
+    'gemini-3.1-pro-preview': 'gemini-3.1-pro-preview'
 };
 
 // Default model if none specified
@@ -32,7 +28,7 @@ export const AVAILABLE_MODELS: Model[] = [
     {
         id: 'gemini-3-flash',
         name: 'Gemini 3 Flash',
-        created: 1704067200, // Jan 1, 2024
+        created: 1734393600, // Dec 17, 2025
         owned_by: 'google',
         context_length: 1048576,
         pricing: {
@@ -41,31 +37,9 @@ export const AVAILABLE_MODELS: Model[] = [
         }
     },
     {
-        id: 'gemini-3-pro',
-        name: 'Gemini 3 Pro',
-        created: 1704067200,
-        owned_by: 'google',
-        context_length: 1048576,
-        pricing: {
-            prompt: '0.00000125',
-            completion: '0.000005'
-        }
-    },
-    {
-        id: 'gemini-2.5-flash',
-        name: 'Gemini 2.5 Flash',
-        created: 1704067200,
-        owned_by: 'google',
-        context_length: 1048576,
-        pricing: {
-            prompt: '0.0000001',
-            completion: '0.0000004'
-        }
-    },
-    {
-        id: 'gemini-2.5-pro',
-        name: 'Gemini 2.5 Pro',
-        created: 1704067200,
+        id: 'gemini-3.1-pro',
+        name: 'Gemini 3.1 Pro',
+        created: 1739923200, // Feb 19, 2026
         owned_by: 'google',
         context_length: 1048576,
         pricing: {
