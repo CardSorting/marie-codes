@@ -19,6 +19,12 @@ import { DocsApi } from './pages/DocsApi';
 import { DocsSdks } from './pages/DocsSdks';
 import { AuthProvider } from './lib/AuthContext';
 import { DocsLayout } from './components/DocsLayout';
+import { ProjectOverview } from './pages/docs/ProjectOverview';
+import { ProjectArchitecture } from './pages/docs/ProjectArchitecture';
+import { TechnicalManual } from './pages/docs/TechnicalManual';
+import { AgentControlPlane } from './pages/docs/AgentControlPlane';
+import { MarieTools } from './pages/docs/MarieTools';
+import { KnowledgeBase } from './pages/KnowledgeBase';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -52,7 +58,13 @@ function App() {
                 <Route index element={<Docs />} />
                 <Route path="api-reference" element={<DocsApi />} />
                 <Route path="sdks" element={<DocsSdks />} />
+                <Route path="project-overview" element={<ProjectOverview />} />
+                <Route path="project-architecture" element={<ProjectArchitecture />} />
+                <Route path="technical-manual" element={<TechnicalManual />} />
+                <Route path="agent-control-plane" element={<AgentControlPlane />} />
+                <Route path="tools" element={<MarieTools />} />
               </Route>
+              <Route path="knowledge-base" element={<KnowledgeBase />} />
 
               {/* Company Section */}
               <Route path="company">

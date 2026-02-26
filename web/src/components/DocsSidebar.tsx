@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { BookOpen, Code2, Terminal, Shield, AlertTriangle, Cpu } from 'lucide-react';
+import { BookOpen, Code2, Terminal, Shield, AlertTriangle, Cpu, Layers, Zap, ScrollText, Wrench, ClipboardCheck } from 'lucide-react';
 
 interface DocsLinkItem {
     label: string;
@@ -18,6 +18,28 @@ type DocsSidebarItem = DocsLinkItem | DocsSection;
 const docsLinks: DocsSidebarItem[] = [
     { label: 'Overview', to: '/docs', icon: BookOpen },
     { label: 'SDKs & Libraries', to: '/docs/sdks', icon: Terminal },
+    {
+        title: 'Project Guide',
+        items: [
+            { label: 'Project Overview', to: '/docs/project-overview', icon: BookOpen },
+            { label: 'Architecture', to: '/docs/project-architecture', icon: Layers },
+            { label: 'Knowledge Base', to: '/knowledge-base', icon: Zap },
+        ]
+    },
+    {
+        title: 'Technical Manual',
+        items: [
+            { label: 'Standard Protocols', to: '/docs/technical-manual', icon: ScrollText },
+            { label: 'KonMari Standards', to: '/docs/technical-manual#standards', icon: ClipboardCheck },
+        ]
+    },
+    {
+        title: 'Agent Internals',
+        items: [
+            { label: 'Control Plane', to: '/docs/agent-control-plane', icon: Cpu },
+            { label: 'Marie\'s Toolset', to: '/docs/tools', icon: Wrench },
+        ]
+    },
     {
         title: 'API Reference',
         items: [
