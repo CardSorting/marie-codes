@@ -1,0 +1,30 @@
+{
+    "name": "mariecoder-functions",
+    "description": "Firebase Functions for MarieCoder AI Provider",
+    "main": "lib/index.js",
+    "type": "module",
+    "scripts": {
+        "build": "tsc",
+        "build:watch": "tsc --watch",
+        "serve": "npm run build && firebase emulators:start --only functions",
+        "shell": "npm run build && firebase functions:shell",
+        "start": "npm run shell",
+        "deploy": "npm run build && firebase deploy --only functions",
+        "logs": "firebase functions:log",
+        "lint": "eslint .",
+        "predeploy": "npm run build"
+    },
+    "dependencies": {
+        "@google-cloud/vertexai": "^1.10.0",
+        "cors": "^2.8.5",
+        "firebase-admin": "^13.6.1",
+        "firebase-functions": "^7.0.5"
+    },
+    "devDependencies": {
+        "@types/cors": "^2.8.17",
+        "@types/node": "^22.0.0",
+        "eslint": "^9.39.2",
+        "typescript": "^5.0.0"
+    },
+    "private": true
+}
