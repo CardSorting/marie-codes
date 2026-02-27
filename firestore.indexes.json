@@ -43,6 +43,20 @@
             ]
         },
         {
+            "collectionGroup": "mariecoder_usage",
+            "queryScope": "COLLECTION",
+            "fields": [
+                {
+                    "fieldPath": "userId",
+                    "order": "ASCENDING"
+                },
+                {
+                    "fieldPath": "timestamp",
+                    "order": "ASCENDING"
+                }
+            ]
+        },
+        {
             "collectionGroup": "mariecoder_ledger",
             "queryScope": "COLLECTION",
             "fields": [
