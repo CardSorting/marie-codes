@@ -27,8 +27,9 @@ import { getVertexModelId, DEFAULT_MODEL } from './models.js';
 // ============================================
 
 export interface ChatCompletionsAPI {
-    create(params: ChatCompletionCreateParams): Promise<ChatCompletion>;
     create(params: ChatCompletionCreateParams & { stream: true }): Promise<AsyncIterable<ChatCompletionChunk>>;
+    create(params: ChatCompletionCreateParams & { stream?: false }): Promise<ChatCompletion>;
+    create(params: ChatCompletionCreateParams): Promise<ChatCompletion | AsyncIterable<ChatCompletionChunk>>;
 }
 
 // ============================================
