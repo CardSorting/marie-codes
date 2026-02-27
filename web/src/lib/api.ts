@@ -1,6 +1,15 @@
 // API configuration and utilities for MarieCoder
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001/marie-coder/us-central1';
+const API_URL = `${API_BASE_URL}/api`;
+
+export interface AuditLog {
+    id: string;
+    type: string;
+    userId: string;
+    timestamp: string;
+    metadata?: any;
+}
 
 export interface Model {
     id: string;
@@ -121,7 +130,7 @@ async function handleResponse<T>(response: Response): Promise<T> {
 
 // Fetch available models with pricing (public endpoint)
 export async function fetchModels(): Promise<ModelList> {
-    const response = await fetch(`${API_BASE_URL}/listModelsWithDetails`, {
+    const response = await fetch(`${API_URL}/listModelsWithDetails`, {
         method: 'GET',
         headers: {
             'Content-Type': 'application/json',
@@ -133,7 +142,7 @@ export async function fetchModels(): Promise<ModelList> {
 
 // Fetch API keys (requires auth)
 export async function fetchAPIKeys(token: string): Promise<APIKey[]> {
-    const response = await fetch(`${API_BASE_URL}/listApiKeys`, {
+    const response = await fetch(`${API_URL}/listApiKeys`, {
         method: 'GET',
         headers: {
             'Authorization': `Bearer ${token}`,
@@ -146,7 +155,7 @@ export async function fetchAPIKeys(token: string): Promise<APIKey[]> {
 
 // Create new API key
 export async function createAPIKey(token: string, name: string): Promise<{ key: string; id: string; name: string; prefix: string; createdAt: string }> {
-    const response = await fetch(`${API_BASE_URL}/createApiKey`, {
+    const response = await fetch(`${API_URL}/createApiKey`, {
         method: 'POST',
         headers: {
             'Authorization': `Bearer ${token}`,
@@ -160,7 +169,7 @@ export async function createAPIKey(token: string, name: string): Promise<{ key: 
 
 // Revoke API key
 export async function revokeAPIKey(token: string, keyId: string): Promise<{ success: boolean; message: string }> {
-    const response = await fetch(`${API_BASE_URL}/revokeApiKey`, {
+    const response = await fetch(`${API_URL}/revokeApiKey`, {
         method: 'POST',
         headers: {
             'Authorization': `Bearer ${token}`,
@@ -174,7 +183,7 @@ export async function revokeAPIKey(token: string, keyId: string): Promise<{ succ
 
 // Fetch usage stats
 export async function fetchUsageStats(token: string): Promise<UsageStats> {
-    const response = await fetch(`${API_BASE_URL}/getUsageAnalytics`, {
+    const response = await fetch(`${API_URL}/getUsageAnalytics`, {
         method: 'GET',
         headers: {
             'Authorization': `Bearer ${token}`,
@@ -187,7 +196,7 @@ export async function fetchUsageStats(token: string): Promise<UsageStats> {
 
 // Get model details
 export async function fetchModelDetails(modelId: string): Promise<Model> {
-    const response = await fetch(`${API_BASE_URL}/getModelDetails?model=${encodeURIComponent(modelId)}`, {
+    const response = await fetch(`${API_URL}/getModelDetails?model=${encodeURIComponent(modelId)}`, {
         method: 'GET',
         headers: {
             'Content-Type': 'application/json',
@@ -195,6 +204,19 @@ export async function fetchModelDetails(modelId: string): Promise<Model> {
     });
 
     return handleResponse<Model>(response);
+}
+
+// Fetch audit logs
+export async function fetchAuditLogs(token: string): Promise<AuditLog[]> {
+    const response = await fetch(`${API_URL}/getAuditLogs`, {
+        method: 'GET',
+        headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json',
+        },
+    });
+
+    return handleResponse<AuditLog[]>(response);
 }
 
 export { APIErrorClass };

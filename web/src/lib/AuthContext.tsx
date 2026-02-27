@@ -5,6 +5,7 @@ import { auth, signInWithGoogle, signOutUser, subscribeToAuthChanges } from './f
 
 interface AuthContextType {
     user: User | null;
+    token: string | null;
     loading: boolean;
     error: Error | null;
     signIn: () => Promise<void>;
@@ -16,12 +17,19 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
     const [user, setUser] = useState<User | null>(null);
+    const [token, setToken] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<Error | null>(null);
 
     useEffect(() => {
-        const unsubscribe = subscribeToAuthChanges((user) => {
+        const unsubscribe = subscribeToAuthChanges(async (user) => {
             setUser(user);
+            if (user) {
+                const token = await user.getIdToken();
+                setToken(token);
+            } else {
+                setToken(null);
+            }
             setLoading(false);
         });
 
@@ -54,7 +62,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
 
     return (
-        <AuthContext.Provider value={{ user, loading, error, signIn, signOut, getIdToken }}>
+        <AuthContext.Provider value={{ user, token, loading, error, signIn, signOut, getIdToken }}>
             {children}
         </AuthContext.Provider>
     );

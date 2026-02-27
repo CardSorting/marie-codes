@@ -10,6 +10,7 @@ import {
     Terminal,
     Command
 } from 'lucide-react';
+import { AuditFeed } from '../components/AuditFeed';
 
 const GlitchText = ({ final }: { final: string }) => {
     return <span>{final}</span>;
@@ -125,26 +126,13 @@ export function Home() {
                                 <div className="absolute inset-0 drafting-lines opacity-30" />
                                 <div className="absolute inset-0 bg-linear-to-t from-black via-transparent to-transparent opacity-60" />
 
-                                {/* Simulated Audit Feed Overlay */}
+                                {/* Real Audit Feed (from production audit logs) */}
                                 <div className="absolute bottom-6 left-6 right-6 p-4 glass-panel border-white/5 bg-black/60 rounded-xl backdrop-blur-md">
                                     <div className="flex items-center gap-2 mb-2">
                                         <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                                         <span className="text-[8px] font-bold text-slate-500 font-mono tracking-widest uppercase">Live Audit Feed</span>
                                     </div>
-                                    <code className="text-[10px] font-mono text-sky-400/80 leading-tight space-y-1 block">
-                                        <div className="flex justify-between">
-                                            <span>{">"} processing_request...</span>
-                                            <span className="text-slate-500">200_OK</span>
-                                        </div>
-                                        <div className="flex justify-between">
-                                            <span>{">"} analyzing_1M_context...</span>
-                                            <span className="text-white">STABLE</span>
-                                        </div>
-                                        <div className="flex justify-between">
-                                            <span>{">"} streaming_response...</span>
-                                            <span className="text-emerald-400">ACTIVE</span>
-                                        </div>
-                                    </code>
+                                    <AuditFeed />
                                 </div>
                             </div>
                         </div>

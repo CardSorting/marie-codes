@@ -1,6 +1,26 @@
 {
     "functions": {
+        "codebase": "mariecoder",
         "source": "functions",
         "runtime": "nodejs20"
+    },
+    "firestore": {
+        "rules": "firestore.rules",
+        "indexes": "firestore.indexes.json"
+    },
+    "hosting": {
+        "site": "mariecoder-v1",
+        "public": "web/dist",
+        "ignore": [
+            "firebase.json",
+            "**/.*",
+            "**/node_modules/**"
+        ],
+        "rewrites": [
+            {
+                "source": "**",
+                "destination": "/index.html"
+            }
+        ]
     }
 }

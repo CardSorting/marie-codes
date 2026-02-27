@@ -7,6 +7,8 @@ import { db, corsHandler, FieldValue } from '../config.js';
 import * as walletService from '../services/wallet.service.js';
 import { PLAN_LIMITS } from '../config.js';
 
+import Stripe from 'stripe';
+
 export const stripeWebhook = https.onRequest(async (req, res) => {
     corsHandler(req, res, async () => {
         if (req.method !== 'POST') {
@@ -14,9 +16,20 @@ export const stripeWebhook = https.onRequest(async (req, res) => {
             return;
         }
 
-        const event = req.body;
+        const sig = req.headers['stripe-signature'];
+        const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+        let event;
 
         try {
+            if (webhookSecret && sig) {
+                const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: '2025-10-16' as any });
+                // Use rawBody from Firebase Functions
+                event = stripe.webhooks.constructEvent((req as any).rawBody, sig, webhookSecret);
+            } else {
+                event = req.body;
+                logger.warn('Skipping webhook signature verification (secrets missing)');
+            }
+
             switch (event.type) {
                 case 'checkout.session.completed': {
                     const session = event.data.object;
