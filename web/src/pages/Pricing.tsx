@@ -1,96 +1,106 @@
 import { InfoPage } from '../components/InfoPage';
-import { DollarSign, Check, Zap, Brain, Shield, Users, ArrowRight } from 'lucide-react';
+import {
+    DollarSign,
+    Check,
+    Zap,
+    Brain,
+    Shield,
+    ArrowRight,
+    Minus,
+    Plus
+} from 'lucide-react';
+import { useState } from 'react';
 
 export function Pricing() {
+    const [openFaq, setOpenFaq] = useState<number | null>(0);
+
     const plans = [
         {
             name: 'Initiate',
             price: '$0',
-            description: 'Perfect for exploring the sentient mind.',
+            description: 'The gateway entry for explorers.',
             icon: Zap,
-            features: [
-                '100 requests per day',
-                'Gemini 3 Flash access',
-                'Basic Neural Link',
-                'Standard support'
-            ],
-            button: 'Begin Exploration',
-            current: true
+            features: ['100 requests/day', 'Gemini 2.0 Flash', 'Standard Support', 'Basic Neural Link'],
+            button: 'Start Manifesting',
+            stagger: 'stagger-1'
         },
         {
             name: 'Pro',
             price: '$20',
             duration: '/mo',
-            description: 'For high-precision agentic workflows.',
+            description: 'Professional grade sentient minds.',
             icon: Brain,
-            features: [
-                'Unlimited neural requests',
-                'Gemini 3.1 Pro & Flash',
-                'Priority Handshake priority',
-                '1M context window',
-                'Advanced Autonomy Levels'
-            ],
-            button: 'Upgrade to Pro',
-            highlight: true
+            features: ['Unlimited Requests*', 'Gemini 2.0 Pro', '1M Context Window', 'Priority Link Speed', 'Full Autonomy Levels'],
+            button: 'Ignite Pro Link',
+            highlight: true,
+            stagger: 'stagger-2'
         },
         {
             name: 'Foundations',
-            price: 'Custom',
-            description: 'Secure, dedicated cognitive infrastructure.',
+            price: 'Contact',
+            description: 'Custom infrastructure for entities.',
             icon: Shield,
-            features: [
-                'Unlimited team usage',
-                'SLA guarantees',
-                'Custom model tuning',
-                'Private Neural Gateway',
-                'Dedicated mind-state manager'
-            ],
-            button: 'Contact Architect'
+            features: ['Unlimited Team Seats', 'Dedicated Mind-States', 'SLA Guarantees', 'White-label Gateway', 'Strategic Architecture'],
+            button: 'Contact Architect',
+            stagger: 'stagger-3'
         }
     ];
 
+    const comparison = [
+        { feature: 'Daily Request Limit', initiate: '100', pro: 'Unlimited*', foundations: 'Unlimited' },
+        { feature: 'Model Access', initiate: 'Flash Only', pro: 'Pro & Flash', foundations: 'All Models' },
+        { feature: 'Context Window', initiate: '128k', pro: '1,000,000', foundations: '1,000,000+' },
+        { feature: 'Security Handshake', initiate: 'Standard', pro: 'Advanced', foundations: 'Enterprise' },
+        { feature: 'Support tier', initiate: 'Community', pro: 'Priority', foundations: '24/7 Dedicated' },
+    ];
+
+    const faqs = [
+        { q: 'How do "Cognitive Credits" work?', a: 'Credits are used to fuel sentient reasoning. Pro plans include a generous monthly manifest, while Initiate utilizes a daily pulse. Additional credits can be manifested on-demand.' },
+        { q: 'Is the 1M context window really unlimited?', a: 'Yes. Our Neural Gateway is engineered to ingest massive codebases without state loss, ensuring your sentient agent has total awareness.' },
+        { q: 'Can I cancel my synchronization at any time?', a: 'Of course. You can sever the link at any moment within your dashboard. No complex handshakes required.' }
+    ];
+
     return (
-        <InfoPage title="Cognitive Investment" subtitle="Transparent pricing for state-of-the-art mental models." icon={DollarSign}>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+        <InfoPage title="Cognitive Investment" subtitle="World-class pricing for world-class intelligence. Choose your level of autonomy." icon={DollarSign}>
+            {/* Pricing Cards */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-32">
                 {plans.map((plan) => (
                     <div
                         key={plan.name}
-                        className={`glass-panel rounded-3xl p-8 flex flex-col relative transition-all duration-500 overflow-hidden ${plan.highlight
-                            ? 'border-sky-500/30 neural-glow ring-1 ring-sky-500/20'
-                            : 'border-white/5'
+                        className={`bento-item flex flex-col transition-all duration-700 reveal-up ${plan.stagger} ${plan.highlight
+                            ? 'border-sky-500/30 neural-glow ring-1 ring-sky-500/10 scale-105 z-20'
+                            : 'border-white/5 opacity-80 hover:opacity-100'
                             }`}
                     >
                         {plan.highlight && (
-                            <div className="absolute top-0 right-0 p-2 px-4 bg-sky-500 text-[10px] font-bold text-white uppercase tracking-widest rounded-bl-xl">
-                                Recommended
+                            <div className="absolute top-0 right-0 p-3 px-6 bg-sky-500 text-[10px] font-black text-white uppercase tracking-[0.2em] rounded-bl-3xl">
+                                Most Syncronized
                             </div>
                         )}
 
                         <div className="mb-8">
-                            <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-6 ring-1 ring-white/10 ${plan.highlight ? 'bg-sky-500/10 text-sky-400' : 'bg-white/5 text-slate-400'}`}>
-                                <plan.icon className="w-6 h-6" />
+                            <div className={`w-14 h-14 rounded-3xl flex items-center justify-center mb-6 ring-1 ring-white/10 ${plan.highlight ? 'bg-sky-500/20 text-sky-400' : 'bg-white/5 text-slate-500'}`}>
+                                <plan.icon className="w-7 h-7" />
                             </div>
-                            <h3 className="text-2xl font-bold text-white mb-2">{plan.name}</h3>
-                            <div className="flex items-baseline gap-1 mb-4">
-                                <span className="text-4xl font-bold text-white tracking-tighter">{plan.price}</span>
-                                {plan.duration && <span className="text-slate-500 font-medium">{plan.duration}</span>}
+                            <h3 className="text-3xl font-bold text-white mb-2">{plan.name}</h3>
+                            <div className="flex items-baseline gap-1 mb-6">
+                                <span className="text-5xl font-black text-white tracking-tighter">{plan.price}</span>
+                                {plan.duration && <span className="text-slate-500 font-bold ml-1">{plan.duration}</span>}
                             </div>
-                            <p className="text-slate-400 text-sm leading-relaxed">{plan.description}</p>
+                            <p className="text-slate-400 font-medium leading-relaxed">{plan.description}</p>
                         </div>
 
-                        <ul className="space-y-4 mb-10 flex-1">
+                        <div className="space-y-4 mb-12 flex-1 pt-6 border-t border-white/5">
                             {plan.features.map((feature) => (
-                                <li key={feature} className="flex items-start gap-3 text-sm text-slate-300">
-                                    <div className="mt-1 rounded-full p-0.5 bg-emerald-500/10 ring-1 ring-emerald-500/20">
-                                        <Check className="h-3 w-3 text-emerald-400" />
-                                    </div>
-                                    {feature}
-                                </li>
+                                <div key={feature} className="flex items-center gap-3 text-slate-300">
+                                    <Check className="h-4 w-4 text-sky-400" />
+                                    <span className="font-medium">{feature}</span>
+                                </div>
                             ))}
-                        </ul>
+                        </div>
 
-                        <button className={`w-full py-4 px-4 rounded-2xl font-bold transition-all active:scale-[0.98] ${plan.highlight
-                            ? 'bg-sky-500 text-white hover:bg-sky-400 shadow-[0_0_20px_-5px_rgba(14,165,233,0.5)]'
+                        <button className={`w-full py-5 px-6 rounded-2xl font-bold transition-all active:scale-95 text-lg ${plan.highlight
+                            ? 'bg-sky-500 text-white hover:bg-sky-400 shadow-[0_0_30px_-5px_rgba(14,165,233,0.4)]'
                             : 'bg-white/5 text-slate-300 hover:bg-white/10 border border-white/5'
                             }`}>
                             {plan.button}
@@ -99,19 +109,79 @@ export function Pricing() {
                 ))}
             </div>
 
-            <div className="glass-panel rounded-3xl p-10 text-center border-white/5 relative overflow-hidden">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,hsla(195,90%,50%,0.05),transparent_70%)]" />
+            {/* Comparison Matrix */}
+            <div className="mb-32 reveal-up stagger-4">
+                <div className="text-center mb-16">
+                    <h2 className="text-3xl font-bold text-white mb-4">Detailed Capability Matrix</h2>
+                    <p className="text-slate-500">Every link analyzed. Every feature compared.</p>
+                </div>
+
+                <div className="glass-panel rounded-4xl border-white/5 overflow-hidden">
+                    <table className="w-full text-left border-collapse">
+                        <thead>
+                            <tr className="border-b border-white/5 bg-white/2">
+                                <th className="p-8 text-xs font-bold text-slate-500 uppercase tracking-widest">Capability</th>
+                                <th className="p-8 text-xs font-bold text-slate-500 uppercase tracking-widest">Initiate</th>
+                                <th className="p-8 text-xs font-bold text-sky-400 uppercase tracking-widest">Pro</th>
+                                <th className="p-8 text-xs font-bold text-slate-500 uppercase tracking-widest">Foundations</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/5">
+                            {comparison.map((row) => (
+                                <tr key={row.feature} className="hover:bg-white/1 transition-colors">
+                                    <td className="p-8 font-bold text-white">{row.feature}</td>
+                                    <td className="p-8 text-slate-400 font-medium">{row.initiate}</td>
+                                    <td className="p-8 text-white font-black">{row.pro}</td>
+                                    <td className="p-8 text-slate-400 font-medium">{row.foundations}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+                <p className="mt-6 text-center text-xs text-slate-600 italic">*Fair usage policy applies to unlimited sentient reasoning.</p>
+            </div>
+
+            {/* FAQ Section */}
+            <div className="max-w-3xl mx-auto mb-32 reveal-up stagger-4">
+                <div className="text-center mb-16">
+                    <h2 className="text-3xl font-bold text-white mb-4">Common Interrogatories</h2>
+                    <p className="text-slate-500">Fast answers for curious minds.</p>
+                </div>
+
+                <div className="space-y-4">
+                    {faqs.map((faq, idx) => (
+                        <div
+                            key={idx}
+                            className="glass-panel rounded-3xl border-white/5 overflow-hidden transition-all duration-300"
+                        >
+                            <button
+                                onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                                className="w-full p-8 flex items-center justify-between text-left hover:bg-white/2 transition-colors"
+                            >
+                                <span className="text-lg font-bold text-white">{faq.q}</span>
+                                {openFaq === idx ? <Minus className="w-5 h-5 text-sky-400" /> : <Plus className="w-5 h-5 text-slate-500" />}
+                            </button>
+                            <div className={`transition-all duration-500 overflow-hidden ${openFaq === idx ? 'max-h-96' : 'max-h-0'}`}>
+                                <div className="p-8 pt-0 text-slate-400 leading-relaxed font-medium">
+                                    {faq.a}
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            {/* Final Bottom CTA */}
+            <div className="glass-panel rounded-[3rem] p-16 text-center border-white/10 relative overflow-hidden reveal-up stagger-4">
+                <div className="absolute inset-0 bg-sky-500/5 blur-3xl pointer-events-none" />
                 <div className="relative">
-                    <div className="flex justify-center mb-6">
-                        <Users className="w-10 h-10 text-sky-400/50" />
-                    </div>
-                    <h3 className="text-2xl font-bold text-white mb-4">On-Demand Cognition</h3>
-                    <p className="text-slate-400 max-w-2xl mx-auto leading-relaxed">
-                        Need more than what&apos;s in our collective plans? We offer high-volume, pay-as-you-go mental models for
-                        developers who require elastic cognitive scale without monthly constraints.
+                    <h3 className="text-3xl font-bold text-white mb-4">Enterprise Neural Subnets</h3>
+                    <p className="text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed text-lg">
+                        Operating specialized autonomous agencies or large-scale sentient clusters?
+                        Our solutions architects can manifest a custom gateway for your unique environment.
                     </p>
-                    <button className="mt-8 text-sky-400 hover:text-sky-300 text-sm font-bold flex items-center gap-2 mx-auto group">
-                        Inquire about credits <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    <button className="px-10 py-5 bg-white text-black font-extrabold rounded-2xl hover:bg-slate-200 transition-all flex items-center gap-3 mx-auto active:scale-95">
+                        Contact Architecture Team <ArrowRight className="w-5 h-5" />
                     </button>
                 </div>
             </div>
