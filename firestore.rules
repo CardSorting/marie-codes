@@ -3,167 +3,58 @@ service cloud.firestore {
   match /databases/{database}/documents {
     
     // ===========================================
-    // MarieCoder Collections (namespaced)
+    // MarieCoder Core Collections
     // ===========================================
     
-    // MarieCoder API Keys
+    // User Profiles & Tiers
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null && request.auth.uid == userId 
+                    && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['tier', 'planId', 'subscriptionId', 'lastUsageReset']);
+      allow delete: if false;
+    }
+    
+    // API Keys
     match /mariecoder_apikeys/{keyId} {
-      // Allow read/write for authenticated users on their own keys
       allow read: if request.auth != null && resource.data.userId == request.auth.uid;
       allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
       allow update: if request.auth != null && resource.data.userId == request.auth.uid;
       allow delete: if request.auth != null && resource.data.userId == request.auth.uid;
     }
     
-    // MarieCoder Usage Tracking
+    // Usage Logs (Immutable)
     match /mariecoder_usage/{usageId} {
-      // Allow create for API calls (validated via backend), read for owner
-      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
-      allow create: if false; // Server-side only (via Firebase Functions)
-      allow update: if false; // Immutable
-      allow delete: if false; // Never delete
-    }
-    
-    // MarieCoder User Settings
-    match /mariecoder_users/{userId} {
-      allow read: if request.auth != null && request.auth.uid == userId;
-      allow create: if request.auth != null && request.auth.uid == userId;
-      allow update: if request.auth != null && request.auth.uid == userId;
-      allow delete: if request.auth != null && request.auth.uid == userId;
-    }
-    
-    // ===========================================
-    // DreamBees Original Collections
-    // ===========================================
-    
-    // User Profiles
-    match /users/{userId} {
-      allow read: if request.auth != null;
-      allow create: if request.auth != null && request.auth.uid == userId;
-      allow update: if request.auth != null && request.auth.uid == userId 
-                    && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['zaps', 'reels', 'subscriptionStatus', 'role', 'karma', 'isPremium']);
-      
-      // Allow list for leaderboards/search but restricted
-      allow list: if request.auth != null && request.query.limit <= 25;
-      
-      // Allow only specific active sub-collections
-      match /{coll}/{id} {
-        allow read, write: if request.auth != null && request.auth.uid == userId 
-                          && coll in ['likes', 'bookmarks', 'hidden', 'likedApps', 'follows'];
-      }
-    }
-
-    // Wallet Ledger (Immutable)
-    match /wallet_transactions/{txId} {
       allow read: if request.auth != null && resource.data.userId == request.auth.uid;
       allow write: if false; // Server-side only
     }
-
-    // Creative Content (Images, Videos, Avatars)
-    match /images/{imageId} {
-      allow read: if request.auth != null || (resource.data.isPublic == true);
-      allow write: if request.auth != null && (resource == null || resource.data.userId == request.auth.uid) && request.resource.data.userId == request.auth.uid;
+    
+    // Credit Wallets
+    match /mariecoder_wallets/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if false; // Server-side only
     }
     
-    match /videos/{videoId} {
-      allow read: if request.auth != null || (resource.data.isPublic == true);
-      allow write: if request.auth != null && (resource == null || resource.data.userId == request.auth.uid) && request.resource.data.userId == request.auth.uid;
-    }
-
-    // Public/Feed Content
-    match /generations/{jobId} {
-      // Allow any authenticated user to read (for deep-linking shared images)
-      // Allow public read if isPublic == true
-      allow read: if request.auth != null || resource.data.isPublic == true;
-      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
-      allow update: if request.auth != null && resource.data.userId == request.auth.uid;
-    }
-
-    match /memes/{memeId} {
-      allow read: if request.auth != null || (resource.data.isPublic == true);
-      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
-      allow update: if request.auth != null && resource.data.userId == request.auth.uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isPublic', 'likes', 'hidden']);
-    }
-
-    // Queues & Processing
-    match /generation_queue/{jobId} {
-      allow read: if (request.auth != null && (resource.data.userId == request.auth.uid || resource.data.reportCount > 0));
-      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
-      allow update: if request.auth != null && (resource.data.userId == request.auth.uid || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reportCount']));
-    }
-
-    match /analysis_queue/{requestId} {
-      allow read, write: if request.auth != null && (resource == null || resource.data.userId == request.auth.uid);
-    }
-
-    match /enhance_queue/{requestId} {
-      allow read, write: if request.auth != null && (resource == null || resource.data.userId == request.auth.uid);
-    }
-
-    // Catalog & Apps Hub
-    match /models/{modelId} {
-      allow read: if true;
-      allow write: if false; 
+    // Transaction Ledger (Immutable)
+    match /mariecoder_ledger/{txId} {
+      allow read: if request.auth != null && resource.data.userId == request.auth.uid;
+      allow write: if false; // Server-side only
     }
     
-    match /model_showcase_images/{imageId} {
-      allow read: if true;
-      allow write: if false;
+    // Audit Logs & Snapshots (Internal)
+    match /mariecoder_audit_logs/{id} {
+      allow read, write: if false; // Server-side only
     }
     
-    match /showcase_images/{imageId} {
-      allow read: if true;
-      allow write: if false;
+    match /mariecoder_wallet_snapshots/{id} {
+      allow read, write: if false; // Server-side only
     }
 
-    match /apps/{appId} {
-      allow read: if true;
-      allow update: if request.auth != null && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likeCount']);
-      allow write: if false; 
+    // ===========================================
+    // Global Deny for Legacy Collections
+    // ===========================================
+    match /{allPaths=**} {
+      allow read, write: if false;
     }
-
-    match /mockup_items/{itemId} {
-      allow read: if true;
-      allow write: if false;
-    }
-
-    match /mockups/{mockupId} {
-      allow read: if request.auth != null || (resource.data.isPublic == true);
-      allow create, update: if request.auth != null && (resource == null || resource.data.userId == request.auth.uid) && request.resource.data.userId == request.auth.uid;
-    }
-
-    // Alias mapping for edit lookups
-    match /generation_aliases/{aliasId} {
-      allow read: if request.auth != null;
-      allow write: if false;
-    }
-
-    // Stats & Limits
-    match /app_stats/{statId} {
-      allow read: if true;
-      allow write: if false;
-    }
-
-    match /rate_limits/{limitId} {
-      allow read, write: if false; 
-    }
-
-    // Twitch Platform Collections
-    match /personas/{personaId} {
-      allow get, list: if true;
-      allow write: if false; // Admin only
-      
-      match /shared_messages/{msgId} {
-        allow read: if true;
-        allow create: if request.auth != null;
-        allow update, delete: if false;
-      }
-
-      match /top_supporters/{supporterId} {
-        allow read: if true;
-        allow write: if false;
-      }
-    }
-
   }
 }

@@ -362,7 +362,7 @@ export class CloudflareProvider {
 
                     try {
                         const json = JSON.parse(data);
-                        
+
                         // Handle both OpenAI-compatible and simple formats
                         let text = '';
                         if (json.choices && json.choices.length > 0 && json.choices[0].delta) {
@@ -395,7 +395,7 @@ export class CloudflareProvider {
  */
 export function createGeminiProvider(config?: Partial<GeminiProviderConfig>): GeminiProvider {
     return new GeminiProvider({
-        projectId: config?.projectId || process.env.GOOGLE_CLOUD_PROJECT || 'dreambees-alchemist',
+        projectId: config?.projectId || process.env.GOOGLE_CLOUD_PROJECT || 'marie-coder',
         location: config?.location || process.env.VERTEX_AI_LOCATION || 'us-central1',
         ...config
     });

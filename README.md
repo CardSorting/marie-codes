@@ -107,7 +107,7 @@ curl -X POST https://YOUR_REGION-YOUR_PROJECT.cloudfunctions.net/chatCompletions
 
 ```bash
 # .env
-GOOGLE_CLOUD_PROJECT=dreambees-alchemist
+GOOGLE_CLOUD_PROJECT=marie-coder
 VERTEX_AI_LOCATION=us-central1
 ```
 

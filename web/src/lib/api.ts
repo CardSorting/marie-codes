@@ -1,6 +1,6 @@
 // API configuration and utilities for MarieCoder
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001/dreambees-alchemist/us-central1';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001/marie-coder/us-central1';
 
 export interface Model {
     id: string;

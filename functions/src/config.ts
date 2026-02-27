@@ -19,7 +19,7 @@ export const queue = getFunctions();
 
 // Vertex AI Client
 export const vertexAI = new VertexAI({
-    project: process.env.GCLOUD_PROJECT || 'dreambees-alchemist',
+    project: process.env.GCLOUD_PROJECT || 'marie-coder',
     location: 'us-central1'
 });
 
@@ -28,8 +28,8 @@ export const corsHandler = cors({
     origin: [
         'http://localhost:5173',
         'http://localhost:3000',
-        'https://dreambees-alchemist.web.app',
-        'https://dreambees-alchemist.firebaseapp.com',
+        'https://marie-coder.web.app',
+        'https://marie-coder.firebaseapp.com',
     ],
     methods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
