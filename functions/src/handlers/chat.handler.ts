@@ -14,7 +14,7 @@ import * as walletService from '../services/wallet.service.js';
 
 
 export const chatCompletions = https.onRequest(async (req, res) => {
-    corsHandler(req, res, async () => {
+    await corsHandler(req, res, async () => {
         const correlationId = req.headers['x-correlation-id'] || `corr-${Date.now()}-${Math.random().toString(36).substring(7)}`;
         const apiKeyData = await validateAPIKey(req.headers.authorization);
 
