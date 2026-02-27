@@ -2,22 +2,22 @@ import { NavLink } from 'react-router-dom';
 import {
     Home,
     Box,
-    Key,
     FileText,
     BarChart3,
-    Zap,
     LogIn,
     LogOut,
     User,
+    Brain,
+    Shield
 } from 'lucide-react';
 import { useAuth } from '../lib/AuthContext';
 
 const navItems = [
     { to: '/', icon: Home, label: 'Home' },
-    { to: '/models', icon: Box, label: 'Models' },
-    { to: '/developers/api-keys', icon: Key, label: 'API Keys' },
-    { to: '/docs', icon: FileText, label: 'Documentation' },
-    { to: '/developers/usage', icon: BarChart3, label: 'Usage' },
+    { to: '/models', icon: Box, label: 'Neural Models' },
+    { to: '/developers/api-keys', icon: Shield, label: 'Neural Keys' },
+    { to: '/docs', icon: FileText, label: 'Interface Docs' },
+    { to: '/developers/usage', icon: BarChart3, label: 'Neural Flux' },
 ];
 
 interface SidebarProps {
@@ -28,12 +28,14 @@ export function Sidebar({ isCollapsed = false }: SidebarProps) {
     const { user, loading, signIn, signOut } = useAuth();
 
     return (
-        <aside className={`fixed left-0 top-0 z-40 h-screen border-r border-gray-800 bg-gray-900/95 backdrop-blur-sm transition-all duration-300 ${isCollapsed ? 'w-20' : 'w-64'}`}>
+        <aside className={`fixed left-0 top-0 z-40 h-screen border-r border-white/5 bg-[#050508]/95 backdrop-blur-xl transition-all duration-300 ${isCollapsed ? 'w-20' : 'w-64'}`}>
             <div className="flex h-full flex-col">
                 {/* Logo */}
-                <div className={`flex items-center gap-2 border-b border-gray-800 py-4 ${isCollapsed ? 'justify-center px-4' : 'px-6'}`}>
-                    <Zap className="h-8 w-8 text-purple-500 shrink-0" />
-                    {!isCollapsed && <span className="text-xl font-bold text-white whitespace-nowrap">MarieCoder</span>}
+                <div className={`flex items-center gap-3 border-b border-white/5 py-6 ${isCollapsed ? 'justify-center px-4' : 'px-6'}`}>
+                    <div className="p-1.5 rounded-lg bg-sky-500/10 ring-1 ring-sky-500/20">
+                        <Brain className="h-6 w-6 text-sky-400 shrink-0" />
+                    </div>
+                    {!isCollapsed && <span className="text-xl font-bold text-white whitespace-nowrap tracking-tight">MarieCoder</span>}
                 </div>
 
                 {/* Navigation */}
@@ -43,9 +45,9 @@ export function Sidebar({ isCollapsed = false }: SidebarProps) {
                             key={item.to}
                             to={item.to}
                             className={({ isActive }) =>
-                                `flex items-center gap-3 rounded-lg py-2.5 text-sm font-medium transition-colors ${isCollapsed ? 'justify-center px-2' : 'px-4'} ${isActive
-                                    ? 'bg-purple-500/10 text-purple-400'
-                                    : 'text-gray-400 hover:bg-gray-800 hover:text-white'
+                                `flex items-center gap-3 rounded-xl py-2.5 text-sm font-bold transition-all ${isCollapsed ? 'justify-center px-2' : 'px-4'} ${isActive
+                                    ? 'bg-sky-500/10 text-sky-400 shadow-[inset_0_0_20px_rgba(14,165,233,0.05)]'
+                                    : 'text-slate-400 hover:bg-white/5 hover:text-white'
                                 }`
                             }
                             title={isCollapsed ? item.label : undefined}

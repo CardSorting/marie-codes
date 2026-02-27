@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Zap, Github, Twitter, Linkedin, Mail, ArrowUpRight } from 'lucide-react';
+import { Github, Twitter, Linkedin, Mail, ArrowUpRight, Brain } from 'lucide-react';
 
 const footerLinks = {
     product: [
@@ -41,13 +41,15 @@ export function Footer() {
                 <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-5">
                     {/* Brand Section */}
                     <div className="lg:col-span-2">
-                        <Link to="/" className="flex items-center gap-2 mb-6">
-                            <Zap className="h-8 w-8 text-purple-500" />
+                        <Link to="/" className="flex items-center gap-3 mb-6">
+                            <div className="p-1.5 rounded-lg bg-sky-500/10 ring-1 ring-sky-500/20">
+                                <Brain className="h-6 w-6 text-sky-400" />
+                            </div>
                             <span className="text-2xl font-bold text-white tracking-tight">MarieCoder</span>
                         </Link>
-                        <p className="text-gray-400 text-sm max-w-xs mb-8 leading-relaxed">
-                            The bridge between Vertex AI and OpenAI's ecosystem.
-                            High-performance Gemini access for the modern web.
+                        <p className="text-slate-400 text-sm max-w-xs mb-8 leading-relaxed">
+                            The Neural Gateway between Vertex AI and the world.
+                            Synchronize your terminal with sentient intelligence.
                         </p>
                         <div className="flex gap-4">
                             {socialLinks.map((social) => (

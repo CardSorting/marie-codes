@@ -1,12 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Premium SaaS Palette */
+  --color-primary: 260 90% 66%;    /* Electric Purple */
+  --color-secondary: 195 90% 50%;  /* Deep Sky */
+  --color-success: 142 70% 50%;    /* Matrix Green */
+  --color-bg: 240 10% 4%;          /* Deepest Space */
+  --color-panel: 240 10% 8%;       /* Slate Panel */
+  --color-border: 240 5% 15%;      /* Subtle Border */
+
+  font-family: var(--font-sans);
   line-height: 1.5;
   font-weight: 400;
   color-scheme: dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #0f0f0f;
+  color: #e2e8f0;
+  background-color: hsl(var(--color-bg));
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -17,27 +28,47 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background-color: hsl(var(--color-bg));
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(260, 80%, 20%, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, hsla(195, 80%, 20%, 0.1) 0px, transparent 50%);
 }
 
 #root {
   min-height: 100vh;
 }
 
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: rgba(15, 15, 20, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.neural-glow {
+  box-shadow: 0 0 40px -10px hsla(var(--color-primary), 0.3);
+}
+
+.neural-glow-alt {
+  box-shadow: 0 0 30px -10px hsla(var(--color-secondary), 0.2);
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #1a1a1a;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #333;
-  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #444;
+  background: rgba(255, 255, 255, 0.2);
 }

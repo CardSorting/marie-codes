@@ -36,32 +36,36 @@ export const corsHandler = cors({
     credentials: true,
 });
 
-// Model Constants
+// Neural Gateway Configuration
 export const MODEL_MAPPING: Record<string, string> = {
     'gemini-3-flash': 'gemini-3-flash-preview',
     'gemini-3.1-pro': 'gemini-3.1-pro-preview',
+    'neural-flash': 'gemini-3-flash-preview',
+    'neural-pro': 'gemini-3.1-pro-preview',
     'gemini-3-flash-preview': 'gemini-3-flash-preview',
     'gemini-3.1-pro-preview': 'gemini-3.1-pro-preview'
 };
 
-// Plan and Quota Configuration
+// Cognitive Quota Configuration
 export const PLAN_LIMITS = {
-    free: { creditsPer5h: 100000, resetIntervalHours: 5 },
-    pro: { creditsPer5h: 1000000, resetIntervalHours: 5 },
-    max: { creditsPer5h: 5000000, resetIntervalHours: 5 },
-    team: { creditsPer5h: 25000000, resetIntervalHours: 5 }
+    free: { name: 'Initiate', creditsPer5h: 150000, resetIntervalHours: 5 },
+    pro: { name: 'Pro', creditsPer5h: 1500000, resetIntervalHours: 5 },
+    max: { name: 'Foundations', creditsPer5h: 7500000, resetIntervalHours: 5 },
+    team: { name: 'Synapse', creditsPer5h: 30000000, resetIntervalHours: 5 }
 };
 
 export const CREDIT_WEIGHTS: Record<string, number> = {
     'gemini-3-flash': 1,      // 1 credit per 1k tokens
-    'gemini-3.1-pro': 10       // 10 credits per 1k tokens
+    'gemini-3.1-pro': 10,     // 10 credits per 1k tokens
+    'neural-flash': 1,
+    'neural-pro': 10
 };
 
 export const TIER_MODELS = {
-    free: ['gemini-3-flash'],
-    pro: ['gemini-3-flash', 'gemini-3.1-pro'],
-    max: ['gemini-3-flash', 'gemini-3.1-pro'], // Add Ultra here if available
-    team: ['gemini-3-flash', 'gemini-3.1-pro']
+    free: ['gemini-3-flash', 'neural-flash'],
+    pro: ['gemini-3-flash', 'gemini-3.1-pro', 'neural-flash', 'neural-pro'],
+    max: ['gemini-3-flash', 'gemini-3.1-pro', 'neural-flash', 'neural-pro'],
+    team: ['gemini-3-flash', 'gemini-3.1-pro', 'neural-flash', 'neural-pro']
 };
 
 export const AVAILABLE_MODELS = [
