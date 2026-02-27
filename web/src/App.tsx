@@ -12,6 +12,7 @@ import { About } from './pages/About';
 import { Blog } from './pages/Blog';
 import { Careers } from './pages/Careers';
 import { Contact } from './pages/Contact';
+import { CliAuth } from './pages/CliAuth';
 import { Privacy } from './pages/Privacy';
 import { Terms } from './pages/Terms';
 import { Cookies } from './pages/Cookies';
@@ -83,6 +84,7 @@ function App() {
               {/* Legacy/Redirect-like paths or direct top-level */}
               <Route path="blog" element={<Blog />} />
               <Route path="support" element={<Support />} />
+              <Route path="cli-auth" element={<CliAuth />} />
 
               {/* Compatibility for old paths can be added here if needed, 
                   but for a "clean redesign" we update them directly */}
