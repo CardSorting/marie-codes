@@ -9,27 +9,10 @@ import {
     Minus,
     Plus
 } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 export function Pricing() {
     const [openFaq, setOpenFaq] = useState<number | null>(0);
-    const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-    const [scrollDepth, setScrollDepth] = useState(0);
-
-    useEffect(() => {
-        const handleMouseMove = (e: MouseEvent) => {
-            setMousePos({ x: e.clientX, y: e.clientY });
-        };
-        const handleScroll = () => {
-            setScrollDepth(window.scrollY);
-        };
-        window.addEventListener('scroll', handleScroll);
-        window.addEventListener('mousemove', handleMouseMove);
-        return () => {
-            window.removeEventListener('scroll', handleScroll);
-            window.removeEventListener('mousemove', handleMouseMove);
-        };
-    }, []);
 
     const plans = [
         {
@@ -82,23 +65,16 @@ export function Pricing() {
             <div className="absolute inset-0 drafting-lines pointer-events-none opacity-50" />
 
             {/* Blueprint Markers */}
-            <span className="blueprint-marker top-40 left-8 text-slate-500">PRICE_MODEL: MC_V1.1</span>
-            <span className="blueprint-marker top-40 right-8 text-sky-500 font-black">DEPTH: {(scrollDepth / 10).toFixed(1)}m</span>
-
-            {/* Interactive Drafting Tool */}
-            <div
-                className="fixed pointer-events-none z-100 mix-blend-difference items-center justify-center flex transition-transform duration-75"
-                style={{ left: mousePos.x, top: mousePos.y, transform: 'translate(-50%, -50%)' }}
-            >
-                <div className="w-px h-12 bg-white/20 absolute" />
-                <div className="h-px w-12 bg-white/20 absolute" />
-                <div className="w-4 h-4 border border-white/20 rounded-full" />
+            <div className="fixed inset-0 pointer-events-none z-50">
+                <span className="blueprint-marker top-40 left-8 text-slate-500">PRICE_MODEL: MC_V1.1</span>
+                <span className="blueprint-marker top-40 right-8 text-sky-500 font-black">DEPTH: STABLE</span>
             </div>
 
             {/* High-End Design Overlays */}
             <div className="noise-overlay" />
+
             {/* Pricing Cards */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-32 animate-scroll-blur">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-32">
                 {plans.map((plan) => (
                     <div
                         key={plan.name}
