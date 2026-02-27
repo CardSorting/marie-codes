@@ -9,10 +9,27 @@ import {
     Minus,
     Plus
 } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export function Pricing() {
     const [openFaq, setOpenFaq] = useState<number | null>(0);
+    const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+    const [scrollDepth, setScrollDepth] = useState(0);
+
+    useEffect(() => {
+        const handleMouseMove = (e: MouseEvent) => {
+            setMousePos({ x: e.clientX, y: e.clientY });
+        };
+        const handleScroll = () => {
+            setScrollDepth(window.scrollY);
+        };
+        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('mousemove', handleMouseMove);
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+            window.removeEventListener('mousemove', handleMouseMove);
+        };
+    }, []);
 
     const plans = [
         {
@@ -20,7 +37,7 @@ export function Pricing() {
             price: '$0',
             description: 'The gateway entry for explorers.',
             icon: Zap,
-            features: ['100 requests/day', 'Gemini 2.0 Flash', 'Standard Support', 'Basic Neural Link'],
+            features: ['10,000 requests/cycle', 'Sentient Alpha Core', 'Standard Neural Bridge', 'Foundation Autonomy'],
             button: 'Start Manifesting',
             stagger: 'stagger-1'
         },
@@ -30,7 +47,7 @@ export function Pricing() {
             duration: '/mo',
             description: 'Professional grade sentient minds.',
             icon: Brain,
-            features: ['Unlimited Requests*', 'Gemini 2.0 Pro', '1M Context Window', 'Priority Link Speed', 'Full Autonomy Levels'],
+            features: ['Unlimited Cycles*', 'Neural Nexus Prime', 'Unitary Context Field', 'Priority Synchronization', 'Elevated Autonomy'],
             button: 'Ignite Pro Link',
             highlight: true,
             stagger: 'stagger-2'
@@ -40,18 +57,18 @@ export function Pricing() {
             price: 'Contact',
             description: 'Custom infrastructure for entities.',
             icon: Shield,
-            features: ['Unlimited Team Seats', 'Dedicated Mind-States', 'SLA Guarantees', 'White-label Gateway', 'Strategic Architecture'],
+            features: ['Global Node Access', 'Sovereign Mind-States', 'Autonomy Sovereignty', 'White-label Gateway', 'Strategic Architecture'],
             button: 'Contact Architect',
             stagger: 'stagger-3'
         }
     ];
 
     const comparison = [
-        { feature: 'Daily Request Limit', initiate: '100', pro: 'Unlimited*', foundations: 'Unlimited' },
-        { feature: 'Model Access', initiate: 'Flash Only', pro: 'Pro & Flash', foundations: 'All Models' },
-        { feature: 'Context Window', initiate: '128k', pro: '1,000,000', foundations: '1,000,000+' },
-        { feature: 'Security Handshake', initiate: 'Standard', pro: 'Advanced', foundations: 'Enterprise' },
-        { feature: 'Support tier', initiate: 'Community', pro: 'Priority', foundations: '24/7 Dedicated' },
+        { feature: 'Autonomy Cycle Limit', initiate: '10,000', pro: 'Unlimited*', foundations: 'Unrestricted' },
+        { feature: 'Core Architecture', initiate: 'Alpha (Flash)', pro: 'Nexus (Pro)', foundations: 'Sovereign' },
+        { feature: 'Context Awareness', initiate: 'Localized', pro: 'Unitary', foundations: 'Omniscient' },
+        { feature: 'Neural Handshake', initiate: 'Standard', pro: 'Advanced', foundations: 'Hardened' },
+        { feature: 'Synchronization Support', initiate: 'Community', pro: 'Priority', foundations: '24/7 Strategic' },
     ];
 
     const faqs = [
@@ -62,8 +79,26 @@ export function Pricing() {
 
     return (
         <InfoPage title="Cognitive Investment" subtitle="World-class pricing for world-class intelligence. Choose your level of autonomy." icon={DollarSign}>
+            <div className="absolute inset-0 drafting-lines pointer-events-none opacity-50" />
+
+            {/* Blueprint Markers */}
+            <span className="blueprint-marker top-40 left-8 text-slate-500">PRICE_MODEL: MC_V1.1</span>
+            <span className="blueprint-marker top-40 right-8 text-sky-500 font-black">DEPTH: {(scrollDepth / 10).toFixed(1)}m</span>
+
+            {/* Interactive Drafting Tool */}
+            <div
+                className="fixed pointer-events-none z-100 mix-blend-difference items-center justify-center flex transition-transform duration-75"
+                style={{ left: mousePos.x, top: mousePos.y, transform: 'translate(-50%, -50%)' }}
+            >
+                <div className="w-px h-12 bg-white/20 absolute" />
+                <div className="h-px w-12 bg-white/20 absolute" />
+                <div className="w-4 h-4 border border-white/20 rounded-full" />
+            </div>
+
+            {/* High-End Design Overlays */}
+            <div className="noise-overlay" />
             {/* Pricing Cards */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-32">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-32 animate-scroll-blur">
                 {plans.map((plan) => (
                     <div
                         key={plan.name}
@@ -73,7 +108,7 @@ export function Pricing() {
                             }`}
                     >
                         {plan.highlight && (
-                            <div className="absolute top-0 right-0 p-3 px-6 bg-sky-500 text-[10px] font-black text-white uppercase tracking-[0.2em] rounded-bl-3xl">
+                            <div className="absolute top-0 right-0 p-3 px-6 bg-sky-500 text-[10px] font-black text-white tracking-tight-caps rounded-bl-3xl">
                                 Most Syncronized
                             </div>
                         )}
@@ -82,9 +117,9 @@ export function Pricing() {
                             <div className={`w-14 h-14 rounded-3xl flex items-center justify-center mb-6 ring-1 ring-white/10 ${plan.highlight ? 'bg-sky-500/20 text-sky-400' : 'bg-white/5 text-slate-500'}`}>
                                 <plan.icon className="w-7 h-7" />
                             </div>
-                            <h3 className="text-3xl font-bold text-white mb-2">{plan.name}</h3>
+                            <h3 className="text-3xl font-black text-white mb-2 tracking-designed">{plan.name}</h3>
                             <div className="flex items-baseline gap-1 mb-6">
-                                <span className="text-5xl font-black text-white tracking-tighter">{plan.price}</span>
+                                <span className="text-5xl font-black text-white tracking-designed">{plan.price}</span>
                                 {plan.duration && <span className="text-slate-500 font-bold ml-1">{plan.duration}</span>}
                             </div>
                             <p className="text-slate-400 font-medium leading-relaxed">{plan.description}</p>
@@ -112,18 +147,18 @@ export function Pricing() {
             {/* Comparison Matrix */}
             <div className="mb-32 reveal-up stagger-4">
                 <div className="text-center mb-16">
-                    <h2 className="text-3xl font-bold text-white mb-4">Detailed Capability Matrix</h2>
-                    <p className="text-slate-500">Every link analyzed. Every feature compared.</p>
+                    <h2 className="text-3xl md:text-5xl font-black text-white mb-4 tracking-designed">Detailed Capability Matrix</h2>
+                    <p className="text-slate-500 font-medium">Every link analyzed. Every feature compared.</p>
                 </div>
 
                 <div className="glass-panel rounded-4xl border-white/5 overflow-hidden">
                     <table className="w-full text-left border-collapse">
                         <thead>
                             <tr className="border-b border-white/5 bg-white/2">
-                                <th className="p-8 text-xs font-bold text-slate-500 uppercase tracking-widest">Capability</th>
-                                <th className="p-8 text-xs font-bold text-slate-500 uppercase tracking-widest">Initiate</th>
-                                <th className="p-8 text-xs font-bold text-sky-400 uppercase tracking-widest">Pro</th>
-                                <th className="p-8 text-xs font-bold text-slate-500 uppercase tracking-widest">Foundations</th>
+                                <th className="p-8 text-[10px] font-bold text-slate-500 tracking-tight-caps">Capability</th>
+                                <th className="p-8 text-[10px] font-bold text-slate-500 tracking-tight-caps">Initiate</th>
+                                <th className="p-8 text-[10px] font-bold text-sky-400 tracking-tight-caps">Pro</th>
+                                <th className="p-8 text-[10px] font-bold text-slate-500 tracking-tight-caps">Foundations</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-white/5">
@@ -144,8 +179,8 @@ export function Pricing() {
             {/* FAQ Section */}
             <div className="max-w-3xl mx-auto mb-32 reveal-up stagger-4">
                 <div className="text-center mb-16">
-                    <h2 className="text-3xl font-bold text-white mb-4">Common Interrogatories</h2>
-                    <p className="text-slate-500">Fast answers for curious minds.</p>
+                    <h2 className="text-3xl md:text-5xl font-black text-white mb-4 tracking-designed">Common Interrogatories</h2>
+                    <p className="text-slate-500 font-medium">Fast answers for curious minds.</p>
                 </div>
 
                 <div className="space-y-4">
@@ -175,7 +210,7 @@ export function Pricing() {
             <div className="glass-panel rounded-[3rem] p-16 text-center border-white/10 relative overflow-hidden reveal-up stagger-4">
                 <div className="absolute inset-0 bg-sky-500/5 blur-3xl pointer-events-none" />
                 <div className="relative">
-                    <h3 className="text-3xl font-bold text-white mb-4">Enterprise Neural Subnets</h3>
+                    <h3 className="text-3xl md:text-5xl font-black text-white mb-4 tracking-designed">Enterprise Neural Subnets</h3>
                     <p className="text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed text-lg">
                         Operating specialized autonomous agencies or large-scale sentient clusters?
                         Our solutions architects can manifest a custom gateway for your unique environment.

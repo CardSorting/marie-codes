@@ -1,0 +1,20 @@
+@layer base {
+    :root {
+        --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+        --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+        /* Premium SaaS Palette */
+        --color-primary: 260 90% 66%;
+        /* Electric Purple */
+        --color-secondary: 195 90% 50%;
+        /* Deep Sky */
+        --color-success: 142 70% 50%;
+        /* Matrix Green */
+        --color-bg: 240 10% 2.5%;
+        /* Deeper Space */
+        --color-panel: 240 10% 6%;
+        /* Dark Panel */
+        --color-border: 240 5% 15%;
+        /* Subtle Border */
+    }
+}
