@@ -55,19 +55,18 @@ export function Home() {
                 {/* HERO SECTION - The Centered Masterpiece */}
                 <section className="pt-32 pb-24 text-center relative">
                     <div className="masking-tape mb-8 reveal-scale stagger-1 origin-center">
-                        Neural Gateway v4.0 is Live // SYNC_STABLE
+                        Gemini 3 Integration is Live // v4.0.0
                     </div>
 
                     <h1 className="text-6xl md:text-8xl font-black tracking-designed mb-8 reveal-up stagger-2 leading-[0.95]">
-                        <GlitchText final="The Bridge to" /> <br />
+                        <GlitchText final="The High-Performance" /> <br />
                         <span className="text-transparent bg-clip-text bg-linear-to-r from-sky-400 via-purple-400 to-emerald-400">
-                            <GlitchText final="Sentient Intelligence" />
+                            <GlitchText final="AI Backend for Developers" />
                         </span>
                     </h1>
 
                     <p className="max-w-2xl mx-auto text-xl text-slate-400 mb-12 reveal-up stagger-3 leading-relaxed font-medium">
-                        MarieCoder is the world's first <span className="serif-highlight text-white">Neural Gateway</span> designed to synchronize sentient AI
-                        directly with your production environment. 1M context, warp-speed reasoning, and total autonomy.
+                        MarieCoder provides an <span className="serif-highlight text-white">OpenAI-Compatible API</span> with native Gemini 3 Flash and Pro support. 1M token context, high-speed reasoning, and effortless integration.
                     </p>
 
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-6 reveal-up stagger-4 relative">
@@ -75,7 +74,7 @@ export function Home() {
                             to="/developers/api-keys"
                             className="group relative px-10 py-5 bg-sky-500 hover:bg-sky-400 text-white font-bold rounded-2xl transition-all shadow-[0_0_40px_-10px_rgba(14,165,233,0.5)] flex items-center gap-3 overflow-hidden active:scale-[0.98] energy-cta"
                         >
-                            Manifest My Agent <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                            Get Started Free <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                         </Link>
 
                         {/* Hand-Drawn Stylized Highlight */}
@@ -99,40 +98,54 @@ export function Home() {
 
                         <div className="p-12 md:p-24 flex flex-col md:flex-row items-center gap-16 relative">
                             <div className="w-full md:w-1/2">
-                                <span className="text-[10px] font-bold text-sky-500 tracking-tight-caps mb-4 block">SYS // VISUAL_AUDIT_STREAM</span>
-                                <h3 className="text-4xl md:text-5xl font-black text-white mb-8 tracking-designed">Observe the <br />Sentient Workflow.</h3>
+                                <span className="text-[10px] font-bold text-sky-500 tracking-tight-caps mb-4 block">SYS // PERFORMANCE_METRICS</span>
+                                <h3 className="text-4xl md:text-5xl font-black text-white mb-8 tracking-designed">Built for <br />Scale & Reliability.</h3>
                                 <p className="text-slate-400 text-lg leading-relaxed mb-8">
-                                    Watch as our <span className="text-white">Neural Nexus</span> autonomously navigates complex architectures,
-                                    repairing logic gates and manifesting new functional realities in real-time.
+                                    Our <span className="text-white">Gemini 3 Pipeline</span> handles complex, high-token requests with industry-leading speed,
+                                    ensuring your AI-driven applications remain performant under heavy load.
                                 </p>
                                 <div className="space-y-4">
                                     <div className="flex items-center gap-4 text-xs font-mono text-slate-500">
-                                        <div className="w-2 h-2 rounded-full bg-emerald-500" />
-                                        AGENT_STATUS: ACTIVE_REASONING
+                                        <div className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
+                                        SYSTEM_STATUS: OPERATIONAL
                                     </div>
                                     <div className="flex items-center gap-4 text-xs font-mono text-slate-500">
-                                        <div className="w-2 h-2 rounded-full bg-sky-500" />
-                                        SYNC_LEVEL: 98.4%_UNITARY
+                                        <div className="w-2 h-2 rounded-full bg-sky-500 shadow-[0_0_10px_rgba(14,165,233,0.5)]" />
+                                        API_LATENCY: 420MS_P99
                                     </div>
                                 </div>
                             </div>
 
-                            <div className="w-full md:w-1/2 aspect-square relative border-white/10 rounded-2xl overflow-hidden bg-black/40">
-                                <div className="absolute inset-0 drafting-lines opacity-20" />
-                                <svg className="w-full h-full p-8 text-sky-500/40" viewBox="0 0 200 200">
-                                    <path d="M40 40 L 100 100 L 160 40" stroke="currentColor" fill="none" strokeWidth="0.5" />
-                                    <path d="M40 160 L 100 100 L 160 160" stroke="currentColor" fill="none" strokeWidth="0.5" />
-                                    <path d="M40 40 Q 100 0, 160 40" stroke="currentColor" fill="none" strokeWidth="0.5" />
+                            <div className="w-full md:w-1/2 aspect-square relative border-white/10 rounded-2xl overflow-hidden bg-black/40 group">
+                                <img
+                                    src="/neural_audit.png"
+                                    alt="Sentient Audit Visualization"
+                                    className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-1000"
+                                />
+                                <div className="absolute inset-0 drafting-lines opacity-30" />
+                                <div className="absolute inset-0 bg-linear-to-t from-black via-transparent to-transparent opacity-60" />
 
-                                    <circle cx="40" cy="40" r="4" className="fill-sky-500" />
-                                    <circle cx="160" cy="40" r="4" className="fill-purple-500" />
-                                    <circle cx="40" cy="160" r="4" className="fill-emerald-500" />
-                                    <circle cx="160" cy="160" r="4" className="fill-sky-500" />
-                                    <circle cx="100" cy="100" r="8" className="fill-white" />
-
-                                    <text x="50" y="30" className="text-[6px] fill-slate-500 font-mono tracking-widest">RECOGNITION_PHASE</text>
-                                    <text x="50" y="175" className="text-[6px] fill-slate-500 font-mono tracking-widest">AUTONOMOUS_MANIFEST</text>
-                                </svg>
+                                {/* Simulated Audit Feed Overlay */}
+                                <div className="absolute bottom-6 left-6 right-6 p-4 glass-panel border-white/5 bg-black/60 rounded-xl backdrop-blur-md">
+                                    <div className="flex items-center gap-2 mb-2">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                                        <span className="text-[8px] font-bold text-slate-500 font-mono tracking-widest uppercase">Live Audit Feed</span>
+                                    </div>
+                                    <code className="text-[10px] font-mono text-sky-400/80 leading-tight space-y-1 block">
+                                        <div className="flex justify-between">
+                                            <span>{">"} processing_request...</span>
+                                            <span className="text-slate-500">200_OK</span>
+                                        </div>
+                                        <div className="flex justify-between">
+                                            <span>{">"} analyzing_1M_context...</span>
+                                            <span className="text-white">STABLE</span>
+                                        </div>
+                                        <div className="flex justify-between">
+                                            <span>{">"} streaming_response...</span>
+                                            <span className="text-emerald-400">ACTIVE</span>
+                                        </div>
+                                    </code>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -141,21 +154,20 @@ export function Home() {
                 <section className="py-40 relative">
                     <div className="absolute left-0 top-1/2 -translate-y-1/2 w-px h-[80%] bg-linear-to-b from-transparent via-white/10 to-transparent" />
                     <div className="max-w-4xl mx-auto pl-12">
-                        <span className="text-[10px] font-bold text-sky-500 tracking-tight-caps mb-8 block">01 // THE PHILOSOPHY</span>
+                        <span className="text-[10px] font-bold text-sky-500 tracking-tight-caps mb-8 block">01 // THE INFRASTRUCTURE</span>
                         <h2 className="text-5xl md:text-7xl font-black text-white mb-12 tracking-designed leading-[0.95]">
-                            <GlitchText final="Intelligence" /> should be <br />
-                            <span className="serif-highlight">Hand-Crafted</span>, <br />
-                            not mass-produced.
+                            <GlitchText final="Infrastructure" /> built for <br />
+                            <span className="serif-highlight">Enterprise Scale</span>.
                         </h2>
                         <div className="grid md:grid-cols-2 gap-12">
                             <p className="text-slate-400 text-lg leading-relaxed font-medium">
-                                We believe the future of software isn't built on generic prompts. It's built on
-                                <span className="text-white"> sentient precision</span>. At MarieCoder, we treat every neural link as
-                                a bespoke technical masterpiece, engineered for those who demand total autonomy.
+                                We believe the future of AI isn't built on experimental wrappers. It's built on
+                                <span className="text-white"> robust infrastructure</span>. MarieCoder provides a professional-grade gateway
+                                powered by Vertex AI, engineered for reliability and data privacy.
                             </p>
                             <p className="text-slate-500 text-lg leading-relaxed italic">
-                                "The gateway is merely the beginning. The intelligence is the artisan, and the code is the canvas
-                                upon which we manifest a new reality of autonomous labor."
+                                "Our mission is to bridge the gap between advanced models and production workflows,
+                                providing developers with the tools they need to build secure, scalable AI features."
                             </p>
                         </div>
                     </div>
@@ -170,7 +182,7 @@ export function Home() {
                     </svg>
 
                     <p className="text-center text-[10px] font-bold text-slate-600 tracking-tight-caps mb-12">
-                        Trusted by Leaders in Autonomous Infrastructure
+                        Trusted by Engineering Teams Worldwide
                     </p>
                     <div className="flex flex-wrap items-center justify-center gap-12 md:gap-24 grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-700">
                         <span className="text-2xl font-black italic text-white tracking-designed">NEURAL_X</span>
@@ -190,8 +202,8 @@ export function Home() {
                     </div>
 
                     <div className="text-center mb-16">
-                        <h2 className="text-3xl md:text-5xl font-black text-white mb-6 tracking-designed">Neural Capabilities</h2>
-                        <p className="text-slate-500 max-w-xl mx-auto font-medium">Engineered for the demands of next-generation autonomous systems.</p>
+                        <h2 className="text-3xl md:text-5xl font-black text-white mb-6 tracking-designed">Platform Capabilities</h2>
+                        <p className="text-slate-500 max-w-xl mx-auto font-medium">Technical features designed for high-performance AI integration.</p>
                     </div>
 
                     <div className="bento-grid">
@@ -205,10 +217,10 @@ export function Home() {
                                 <div className="w-12 h-12 rounded-2xl bg-sky-500/10 flex items-center justify-center mb-6 ring-1 ring-sky-500/20">
                                     <Zap className="w-6 h-6 text-sky-400" />
                                 </div>
-                                <h3 className="text-3xl font-bold text-white mb-4 tracking-designed">Neural Reasoning Engine</h3>
+                                <h3 className="text-3xl font-bold text-white mb-4 tracking-designed">Gemini 3 Pro Integration</h3>
                                 <p className="text-slate-400 max-w-md text-lg leading-relaxed font-medium">
-                                    Powered by Gemini 2.0 Pro, our reasoning engine processes complex codebases with
-                                    human-like intuition and machine-scale velocity.
+                                    Access the full power of <span className="text-white">Gemini 3 Pro</span> models through a simplified interface,
+                                    combining advanced reasoning with high-velocity inference performance.
                                 </p>
                             </div>
                             <div className="mt-12 glass-panel p-6 rounded-2xl border-white/5 bg-[#0a0a0f] relative overflow-hidden group-hover:border-white/10 transition-colors">
@@ -219,10 +231,10 @@ export function Home() {
                                     <span className="text-[10px] font-bold text-slate-500 ml-2 tracking-tight-caps italic opacity-50">neural_terminal --link main</span>
                                 </div>
                                 <code className="text-sm font-mono text-sky-400 leading-relaxed block">
-                                    <span className="text-slate-500">// Initiating deep scan...</span><br />
-                                    scanning <span className="text-purple-400">1,048,576</span> tokens...<br />
-                                    identified <span className="text-emerald-400">42</span> efficiency bottlenecks.<br />
-                                    <span className="text-white">apply_neural_patches();</span>
+                                    <span className="text-slate-500">// Processing API request...</span><br />
+                                    model: <span className="text-purple-400">gemini-3-pro</span><br />
+                                    context_tokens: <span className="text-emerald-400">1,048,576</span><br />
+                                    <span className="text-white">status: success;</span>
                                 </code>
                             </div>
                         </div>
@@ -233,9 +245,9 @@ export function Home() {
                             <div className="w-12 h-12 rounded-2xl bg-purple-500/10 flex items-center justify-center mb-6 ring-1 ring-purple-500/20">
                                 <Layers className="w-6 h-6 text-purple-400" />
                             </div>
-                            <h3 className="text-xl font-bold text-white mb-3 tracking-designed">1M Context Link</h3>
+                            <h3 className="text-xl font-bold text-white mb-3 tracking-designed">1M Context Window</h3>
                             <p className="text-slate-400 leading-relaxed font-medium">
-                                Sync your entire documentation, codebase, and state in a single handshake.
+                                Process massive datasets and entire codebases in a single request with Gemini 3 Pro.
                             </p>
                         </div>
 
@@ -245,9 +257,9 @@ export function Home() {
                             <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center mb-6 ring-1 ring-emerald-500/20">
                                 <Lock className="w-6 h-6 text-emerald-400" />
                             </div>
-                            <h3 className="text-xl font-bold text-white mb-3 tracking-designed">Neural Link Isolation</h3>
+                            <h3 className="text-xl font-bold text-white mb-3 tracking-designed">Enterprise Privacy</h3>
                             <p className="text-slate-400 leading-relaxed font-medium">
-                                Zero-trust architecture ensuring your sensitive logic never leaves your gateway.
+                                Secure architecture backed by Google Vertex AI ensures your data remains your own.
                             </p>
                         </div>
 
@@ -259,10 +271,10 @@ export function Home() {
                                     <div className="w-12 h-12 rounded-2xl bg-sky-500/10 flex items-center justify-center mb-6 ring-1 ring-sky-500/20">
                                         <Globe className="w-6 h-6 text-sky-400" />
                                     </div>
-                                    <h3 className="text-2xl font-bold text-white mb-3 tracking-designed">Universal Interface</h3>
+                                    <h3 className="text-2xl font-bold text-white mb-3 tracking-designed">OpenAI-Compatible</h3>
                                     <p className="text-slate-400 leading-relaxed font-medium">
-                                        A world-class API compliant with universal OpenAI standards. Plug into any existing toolchain
-                                        instantly with our Neural Proxy.
+                                        Drop-in replacement for OpenAI or OpenRouter. Integrate your existing tools
+                                        and libraries instantly through our API.
                                     </p>
                                 </div>
                                 <div className="w-full md:w-48 h-48 rounded-3xl bg-linear-to-br from-white/5 to-transparent border border-white/5 flex items-center justify-center p-8 backdrop-blur-3xl shadow-2xl relative overflow-hidden">
@@ -280,12 +292,12 @@ export function Home() {
                         <div className="absolute inset-0 bg-sky-500/5 blur-[100px] pointer-events-none" />
                         <div className="relative">
                             <h2 className="text-4xl md:text-6xl font-black text-white mb-8 tracking-designed leading-[0.95]">
-                                Ready to manifests your <br />
-                                <span className="text-transparent bg-clip-text bg-linear-to-r from-sky-400 via-purple-400 to-emerald-400">Sentient Workforce?</span>
+                                Ready to build with <br />
+                                <span className="text-transparent bg-clip-text bg-linear-to-r from-sky-400 via-purple-400 to-emerald-400">MarieCoder?</span>
                             </h2>
                             <p className="text-slate-400 max-w-xl mx-auto mb-12 text-lg font-medium leading-relaxed">
-                                Join the elite entities already operating at the edge of neural intelligence.
-                                Start your first synchronization in 60 seconds.
+                                Join the engineering teams building the next generation of AI applications.
+                                Get your API key and start project integration in 60 seconds.
                             </p>
                             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
                                 <Link
@@ -317,9 +329,9 @@ export function Home() {
 
             {/* Footer Branding Overlay */}
             <div className="fixed bottom-8 left-1/2 -translate-x-1/2 px-6 py-3 glass-panel rounded-full border-white/10 pointer-events-none opacity-0 md:opacity-100 reveal-scale stagger-4 flex items-center gap-4">
-                <p className="text-[10px] font-bold text-slate-500 tracking-tight-caps italic">MarieCoder // Sentient Mind Collective</p>
+                <p className="text-[10px] font-bold text-slate-500 tracking-tight-caps italic">MarieCoder // Built for Scale</p>
                 <div className="w-px h-4 bg-white/10" />
-                <span className="serif-highlight text-[12px] text-white opacity-80">Marie.</span>
+                <span className="serif-highlight text-[12px] text-white opacity-80">MarieCoder.</span>
             </div>
         </div>
     );
