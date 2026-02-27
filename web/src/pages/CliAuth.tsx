@@ -9,6 +9,8 @@ export const CliAuth: React.FC = () => {
     const { user, loading: authLoading } = useAuth();
     const [status, setStatus] = useState<'idle' | 'authorizing' | 'success' | 'error'>('idle');
     const [error, setError] = useState<string | null>(null);
+    const [generatedKey, setGeneratedKey] = useState<string | null>(null);
+    const [copied, setCopied] = useState(false);
     const navigate = useNavigate();
 
     const callback = searchParams.get('callback');
@@ -24,8 +26,8 @@ export const CliAuth: React.FC = () => {
         }
     }, [user, authLoading, navigate]);
 
-    const handleAuthorize = async () => {
-        if (!user) return;
+    const handleAuthorize = React.useCallback(async () => {
+        if (!user || status !== 'idle') return;
 
         setStatus('authorizing');
         try {
@@ -46,21 +48,33 @@ export const CliAuth: React.FC = () => {
 
             const token = await user.getIdToken();
             const { key } = await createAPIKey(token, `CLI Handshake - ${new Date().toLocaleDateString()}`);
+            setGeneratedKey(key);
 
             // 2. Propagate State, Key, and Challenge
             callbackUrl.searchParams.set('key', key);
             if (state) callbackUrl.searchParams.set('state', state);
             if (challenge) callbackUrl.searchParams.set('challenge', challenge);
 
-            // Secure redirect to local handshake server
-            window.location.href = callbackUrl.toString();
-            setStatus('success');
+            // 3. Attempt secure redirect to local handshake server
+            try {
+                window.location.href = callbackUrl.toString();
+                setStatus('success');
+            } catch (redirErr) {
+                console.warn('Auto-redirect failed, showing manual fallback:', redirErr);
+                setStatus('success'); // Still show success card with manual fallback
+            }
         } catch (err: any) {
             console.error('Handshake failed:', err);
             setError(err.message || 'Failed to authorize CLI');
             setStatus('error');
         }
-    };
+    }, [user, status, callback, state, challenge]);
+
+    useEffect(() => {
+        if (!authLoading && user && status === 'idle' && callback) {
+            handleAuthorize();
+        }
+    }, [user, authLoading, status, callback, handleAuthorize]);
 
     if (authLoading) {
         return (
@@ -112,8 +126,34 @@ export const CliAuth: React.FC = () => {
                 {status === 'success' && (
                     <div className="py-4 flex flex-col items-center">
                         <CheckCircle className="w-12 h-12 text-emerald-500 mb-3" />
-                        <h2 className="text-xl font-semibold text-emerald-500 mb-1">Authenticated!</h2>
-                        <p className="text-slate-400 text-sm">You can return to your terminal now.</p>
+                        <h2 className="text-xl font-semibold text-emerald-500 mb-1">Neural Link Secured</h2>
+                        <p className="text-slate-400 text-sm mb-6">Handshake complete. You can return to terminal.</p>
+
+                        {generatedKey && (
+                            <div className="w-full pt-4 border-t border-slate-800">
+                                <p className="text-xs text-slate-500 mb-3 uppercase tracking-wider font-bold">Fallback Authorization</p>
+                                <button
+                                    onClick={() => {
+                                        navigator.clipboard.writeText(generatedKey);
+                                        setCopied(true);
+                                        setTimeout(() => setCopied(false), 2000);
+                                    }}
+                                    className="w-full py-2 bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-300 text-xs font-mono rounded-lg transition-all flex items-center justify-center gap-2"
+                                >
+                                    {copied ? (
+                                        <>
+                                            <CheckCircle className="w-3 h-3 text-emerald-500" />
+                                            <span>Key Copied!</span>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <span>Copy Manual Key</span>
+                                            <span className="opacity-50 text-[10px]">(If redirect failed)</span>
+                                        </>
+                                    )}
+                                </button>
+                            </div>
+                        )}
                     </div>
                 )}
 
