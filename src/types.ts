@@ -144,6 +144,13 @@ export interface GeminiProviderConfig {
     defaultModel?: string;
 }
 
+export interface CloudflareProviderConfig {
+    accountId: string;
+    apiToken: string;
+    modelMapping?: Record<string, string>;
+    defaultModel?: string;
+}
+
 // ============================================
 // Vertex AI Internal Types
 // ============================================

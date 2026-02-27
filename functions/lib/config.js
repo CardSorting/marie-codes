@@ -30,29 +30,37 @@ export const corsHandler = cors({
     allowedHeaders: ['Content-Type', 'Authorization'],
     credentials: true,
 });
-// Model Constants
+// Neural Gateway Configuration
 export const MODEL_MAPPING = {
     'gemini-3-flash': 'gemini-3-flash-preview',
     'gemini-3.1-pro': 'gemini-3.1-pro-preview',
+    'neural-flash': 'gemini-3-flash-preview',
+    'neural-pro': 'gemini-3.1-pro-preview',
     'gemini-3-flash-preview': 'gemini-3-flash-preview',
-    'gemini-3.1-pro-preview': 'gemini-3.1-pro-preview'
+    'gemini-3.1-pro-preview': 'gemini-3.1-pro-preview',
+    'glm-4.7-flash': '@cf/zai-org/glm-4.7-flash',
+    'neural-glm': '@cf/zai-org/glm-4.7-flash'
 };
-// Plan and Quota Configuration
+// Cognitive Quota Configuration
 export const PLAN_LIMITS = {
-    free: { creditsPer5h: 100000, resetIntervalHours: 5 },
-    pro: { creditsPer5h: 1000000, resetIntervalHours: 5 },
-    max: { creditsPer5h: 5000000, resetIntervalHours: 5 },
-    team: { creditsPer5h: 25000000, resetIntervalHours: 5 }
+    free: { name: 'Initiate', creditsPer5h: 150000, resetIntervalHours: 5 },
+    pro: { name: 'Pro', creditsPer5h: 1500000, resetIntervalHours: 5 },
+    max: { name: 'Foundations', creditsPer5h: 7500000, resetIntervalHours: 5 },
+    team: { name: 'Synapse', creditsPer5h: 30000000, resetIntervalHours: 5 }
 };
 export const CREDIT_WEIGHTS = {
     'gemini-3-flash': 1, // 1 credit per 1k tokens
-    'gemini-3.1-pro': 10 // 10 credits per 1k tokens
+    'gemini-3.1-pro': 10, // 10 credits per 1k tokens
+    'neural-flash': 1,
+    'neural-pro': 10,
+    'glm-4.7-flash': 0.6,
+    'neural-glm': 0.6
 };
 export const TIER_MODELS = {
-    free: ['gemini-3-flash'],
-    pro: ['gemini-3-flash', 'gemini-3.1-pro'],
-    max: ['gemini-3-flash', 'gemini-3.1-pro'], // Add Ultra here if available
-    team: ['gemini-3-flash', 'gemini-3.1-pro']
+    free: ['glm-4.7-flash', 'neural-glm', 'gemini-3-flash', 'neural-flash'],
+    pro: ['gemini-3-flash', 'gemini-3.1-pro', 'neural-flash', 'neural-pro', 'glm-4.7-flash'],
+    max: ['gemini-3-flash', 'gemini-3.1-pro', 'neural-flash', 'neural-pro', 'glm-4.7-flash'],
+    team: ['gemini-3-flash', 'gemini-3.1-pro', 'neural-flash', 'neural-pro', 'glm-4.7-flash']
 };
 export const AVAILABLE_MODELS = [
     {
@@ -70,10 +78,19 @@ export const AVAILABLE_MODELS = [
         owned_by: 'google',
         context_length: 1048576,
         pricing: { prompt: '0.00000125', completion: '0.000005' }
+    },
+    {
+        id: 'glm-4.7-flash',
+        name: 'GLM 4.7 Flash',
+        created: 1739923200,
+        owned_by: 'zai-org',
+        context_length: 131072,
+        pricing: { prompt: '0.00000006', completion: '0.0000004' }
     }
 ];
 export const MODEL_PRICING = {
     'gemini-3-flash': { prompt: 0.0000001, completion: 0.0000004 },
-    'gemini-3.1-pro': { prompt: 0.00000125, completion: 0.000005 }
+    'gemini-3.1-pro': { prompt: 0.00000125, completion: 0.000005 },
+    'glm-4.7-flash': { prompt: 0.00000006, completion: 0.0000004 }
 };
 //# sourceMappingURL=config.js.map

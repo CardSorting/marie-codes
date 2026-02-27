@@ -9,13 +9,16 @@ import {
     ChatCompletionChunk,
     ChatCompletionCreateParams,
     GeminiProviderConfig,
+    CloudflareProviderConfig,
     StreamOptions
 } from './types.js';
 import {
     convertMessagesToVertex,
     convertVertexToChatCompletion,
     generateCompletionId,
-    DEFAULT_SAFETY_SETTINGS
+    DEFAULT_SAFETY_SETTINGS,
+    createStreamChunk,
+    createFinalStreamChunk
 } from './utils.js';
 import { getVertexModelId, DEFAULT_MODEL } from './models.js';
 
@@ -226,7 +229,144 @@ export class GeminiProvider {
 }
 
 // ============================================
-// Factory Function
+// Cloudflare Provider Class
+// ============================================
+
+export class CloudflareProvider {
+    private accountId: string;
+    private apiToken: string;
+    public chat: ChatCompletionsAPI;
+
+    constructor(config: CloudflareProviderConfig) {
+        this.accountId = config.accountId;
+        this.apiToken = config.apiToken;
+
+        this.chat = {
+            create: async (params: ChatCompletionCreateParams): Promise<any> => {
+                if (params.stream) {
+                    return this.createStreamCompletion(params);
+                }
+                return this.createNonStreamCompletion(params);
+            }
+        };
+    }
+
+    private async createNonStreamCompletion(params: ChatCompletionCreateParams): Promise<ChatCompletion> {
+        const modelId = params.model || '@cf/zai-org/glm-4.7-flash';
+        const url = `https://api.cloudflare.com/client/v4/accounts/${this.accountId}/ai/run/${modelId}`;
+
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${this.apiToken}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                messages: params.messages.map(m => ({
+                    role: m.role,
+                    content: typeof m.content === 'string' ? m.content : m.content[0].text
+                })),
+                temperature: params.temperature,
+                max_tokens: params.max_tokens,
+                top_p: params.top_p
+            })
+        });
+
+        if (!response.ok) {
+            const error = await response.json();
+            throw new Error(`Cloudflare API error: ${JSON.stringify(error)}`);
+        }
+
+        const result = (await response.json()) as any;
+        const content = result.result.response;
+        const completionId = generateCompletionId();
+
+        return {
+            id: completionId,
+            object: 'chat.completion',
+            created: Math.floor(Date.now() / 1000),
+            model: modelId,
+            choices: [{
+                index: 0,
+                message: { role: 'assistant', content },
+                finish_reason: 'stop'
+            }],
+            usage: result.result.usage ? {
+                prompt_tokens: result.result.usage.prompt_tokens,
+                completion_tokens: result.result.usage.completion_tokens,
+                total_tokens: result.result.usage.total_tokens
+            } : undefined
+        };
+    }
+
+    private async *createStreamCompletion(params: ChatCompletionCreateParams): AsyncIterable<ChatCompletionChunk> {
+        const modelId = params.model || '@cf/zai-org/glm-4.7-flash';
+        const url = `https://api.cloudflare.com/client/v4/accounts/${this.accountId}/ai/run/${modelId}`;
+        const completionId = generateCompletionId();
+
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${this.apiToken}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                messages: params.messages.map(m => ({
+                    role: m.role,
+                    content: typeof m.content === 'string' ? m.content : m.content[0].text
+                })),
+                temperature: params.temperature,
+                max_tokens: params.max_tokens,
+                top_p: params.top_p,
+                stream: true
+            })
+        });
+
+        if (!response.ok) {
+            const error = (await response.json()) as any;
+            throw new Error(`Cloudflare API error: ${JSON.stringify(error)}`);
+        }
+
+        const reader = response.body?.getReader();
+        if (!reader) throw new Error('Failed to get reader from response body');
+
+        const decoder = new TextDecoder();
+        let buffer = '';
+
+        try {
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+
+                buffer += decoder.decode(value, { stream: true });
+                const lines = buffer.split('\n');
+                buffer = lines.pop() || '';
+
+                for (const line of lines) {
+                    if (line.startsWith('data: ')) {
+                        const data = line.slice(6);
+                        if (data === '[DONE]') continue;
+                        try {
+                            const json = JSON.parse(data);
+                            const text = json.response;
+                            if (text) {
+                                yield createStreamChunk(completionId, modelId, text);
+                            }
+                        } catch (e) {
+                            // Ignore parse errors from partial chunks
+                        }
+                    }
+                }
+            }
+            yield createFinalStreamChunk(completionId, modelId);
+        } finally {
+            reader.releaseLock();
+        }
+    }
+}
+
+// ============================================
+// Factory Functions
 // ============================================
 
 /**
@@ -236,6 +376,17 @@ export function createGeminiProvider(config?: Partial<GeminiProviderConfig>): Ge
     return new GeminiProvider({
         projectId: config?.projectId || process.env.GOOGLE_CLOUD_PROJECT || 'dreambees-alchemist',
         location: config?.location || process.env.VERTEX_AI_LOCATION || 'us-central1',
+        ...config
+    });
+}
+
+/**
+ * Create a Cloudflare Provider instance
+ */
+export function createCloudflareProvider(config?: Partial<CloudflareProviderConfig>): CloudflareProvider {
+    return new CloudflareProvider({
+        accountId: config?.accountId || process.env.CLOUDFLARE_ACCOUNT_ID || '',
+        apiToken: config?.apiToken || process.env.CLOUDFLARE_API_TOKEN || '',
         ...config
     });
 }

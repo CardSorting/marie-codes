@@ -17,18 +17,22 @@ export declare const corsHandler: (req: cors.CorsRequest, res: {
 export declare const MODEL_MAPPING: Record<string, string>;
 export declare const PLAN_LIMITS: {
     free: {
+        name: string;
         creditsPer5h: number;
         resetIntervalHours: number;
     };
     pro: {
+        name: string;
         creditsPer5h: number;
         resetIntervalHours: number;
     };
     max: {
+        name: string;
         creditsPer5h: number;
         resetIntervalHours: number;
     };
     team: {
+        name: string;
         creditsPer5h: number;
         resetIntervalHours: number;
     };
