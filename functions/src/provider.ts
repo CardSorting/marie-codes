@@ -278,8 +278,15 @@ export class CloudflareProvider {
         }
 
         const result = (await response.json()) as any;
-        const content = result.result.response;
         const completionId = generateCompletionId();
+
+        // Cloudflare can return either a simple { response: "..." } or an OpenAI-compatible { choices: [...] }
+        let content = '';
+        if (result.result.choices && result.result.choices.length > 0) {
+            content = result.result.choices[0].message.content;
+        } else if (result.result.response) {
+            content = result.result.response;
+        }
 
         return {
             id: completionId,
@@ -343,18 +350,32 @@ export class CloudflareProvider {
                 buffer = lines.pop() || '';
 
                 for (const line of lines) {
-                    if (line.startsWith('data: ')) {
-                        const data = line.slice(6);
-                        if (data === '[DONE]') continue;
-                        try {
-                            const json = JSON.parse(data);
-                            const text = json.response;
-                            if (text) {
-                                yield createStreamChunk(completionId, modelId, text);
-                            }
-                        } catch (e) {
-                            // Ignore parse errors from partial chunks
+                    const trimmedLine = line.trim();
+                    if (!trimmedLine) continue;
+
+                    let data = trimmedLine;
+                    if (data.startsWith('data: ')) {
+                        data = data.slice(6);
+                    }
+
+                    if (data === '[DONE]') continue;
+
+                    try {
+                        const json = JSON.parse(data);
+                        
+                        // Handle both OpenAI-compatible and simple formats
+                        let text = '';
+                        if (json.choices && json.choices.length > 0 && json.choices[0].delta) {
+                            text = json.choices[0].delta.content || '';
+                        } else if (json.response) {
+                            text = json.response;
                         }
+
+                        if (text) {
+                            yield createStreamChunk(completionId, modelId, text);
+                        }
+                    } catch (e) {
+                        // Ignore parse errors from partial chunks or non-JSON lines
                     }
                 }
             }
